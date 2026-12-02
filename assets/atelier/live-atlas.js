@@ -1,4 +1,4 @@
-function setupTravelMap({trip,places,placeById,origin,distance,persist,arrival,openPassport,escape:esc}){
+function setupTravelMap({trip,places,placeById,origin,distance,persist,arrival,confirmFinishTrip,openPassport,escape:esc}){
   const el=id=>document.getElementById(id),data=walkingDistrict,router=createWalkRouter(data,distance);
   const tr=trip();let pos=(tr.position||origin).slice(),mode='nearby',radius=500,mood='全部',minutes=15;
   let selected=null,walking=false,version=0,lastSave=0,frame=0,extra=[],lastQuery=null,queryId=0,previousPick='';
@@ -175,6 +175,8 @@ function setupTravelMap({trip,places,placeById,origin,distance,persist,arrival,o
     chips('time',[8,15,25].map(x=>[x,x+' 分鐘']),minutes,v=>minutes=v);
   }
   const accepted=tr.acceptedLostInvite===true && !new URLSearchParams(location.search).has('free');
+  el('finish-explore').hidden=!accepted||tr.state!=='active';
+  el('finish-explore').onclick=confirmFinishTrip;
   el('detour-tasks').hidden=!accepted;
   if(!accepted){el('return-route').href='navigation.html';el('return-route').textContent='開始導航';}
   el('roll').hidden=!accepted;

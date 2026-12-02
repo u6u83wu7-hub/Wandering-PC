@@ -12,7 +12,7 @@
  .atlas .controls{left:8px;top:61px;transform:none;text-align:left;padding:3px;border-radius:12px}
  .atlas .controls button,.atlas #picker div button{min-height:40px;min-width:44px;padding:4px 7px}
  .atlas .dial{min-width:48px}.atlas .zoom-bar button,.atlas .map-dock a,.atlas .map-dock button,.atlas .slip button{min-height:44px;touch-action:manipulation}
- .atlas .map-dock{left:8px;right:8px;bottom:max(6px,env(safe-area-inset-bottom));justify-content:space-around;padding:1px 5px}
+ .atlas .map-dock{left:8px;right:8px;bottom:max(6px,env(safe-area-inset-bottom));justify-content:space-around;flex-wrap:wrap;gap:2px 6px;padding:1px 5px}
  .atlas .map-dock a,.atlas .map-dock button{display:inline-flex;align-items:center}
  .atlas .journey-line{bottom:59px;pointer-events:none;max-width:90%}
  .atlas .slip{bottom:62px;z-index:820;max-height:48dvh;overflow:auto;overscroll-behavior:contain}
