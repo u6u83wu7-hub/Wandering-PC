@@ -92,7 +92,7 @@ function setupStreetMap({trip,places,placeById,origin,distance,persist,startTrip
   el('simulation').ontoggle=()=>{if(!el('simulation').open && action==='move')setAction('');};
   el('accept').onclick=()=>{
     if(crossing)return;
-    Object.assign(trip(),{detoured:true,snoozed:true,acceptedLostInvite:true});if(!persist())return;
+    Object.assign(trip(),{position:pos.slice(),detoured:true,snoozed:true,acceptedLostInvite:true});if(!persist())return;
     stopGps();provider.stop();crossing=true;
     el('accept').disabled=true;el('decline').disabled=true;
     document.body.classList.add('fog-crossing');
@@ -189,9 +189,10 @@ function setupStreetMap({trip,places,placeById,origin,distance,persist,startTrip
         invite(true);say('已偏離原路線，想繼續導航，還是看看附近？');
         return;
       }
+      if(gap<=Math.max(12,accuracy))user.setLatLng(q);
       lastIndex=index;
       const rest=[q,...path.slice(index)],remaining=rest.slice(1).reduce((n,p,i)=>n+distance(rest[i],p),0);
-      routeLine?.setLatLngs(rest);
+      routeLine?.setLatLngs([user.getLatLng(),...rest]);
       guide(rest);
       if(distance(pos,path.at(-1))<=25 && accuracy<=35){
         invite(false);say('已抵達'+end.name+'。可記錄這一站，或完成旅行。');

@@ -45,8 +45,8 @@ const Avatar=(()=>{const key='wandering_avatar_v2',defaults={name:'小旅人',ha
     const propLayer=prop&&typeof Illustration!=='undefined'
       ? '<g class="doll-prop" transform="'+(vehicle?'translate(66 424) scale(6.2)':'translate(257 385) scale(2.25)')+'">'+Illustration.icon(prop).replace("<svg ","<svg width=\"50\" height=\"50\" ")+'</g>' : '';
     const traits='<g fill="#d98680" opacity=".44"><ellipse cx="169" cy="291" rx="15" ry="7"/><ellipse cx="284" cy="291" rx="15" ry="7"/></g>';
-    const transport=vehicle?' transform="'+(pose==='driving'?'translate(29 89) scale(.88)':'translate(62 45) rotate(8 220 430) scale(.83)')+'" clip-path="url(#'+uid+'-seat)"':'';
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(pose==='portrait'?'88 105 265 280':'60 62 335 610')+'" role="img" aria-label="旅行角色" class="paper-doll" data-pose="'+(vehicle||prop||['walking','uncertain'].includes(pose)?pose:'idle')+'">'+
+    const transport=vehicle?' transform="'+(pose==='driving'?'translate(29 89) scale(.88)':'translate(62 45) rotate(8 220 430) scale(.83)')+'"':'';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(pose==='portrait'?'88 105 265 280':vehicle?'20 28 420 690':'60 62 335 610')+'" role="img" aria-label="旅行角色" class="paper-doll" data-pose="'+(vehicle||prop||['walking','uncertain'].includes(pose)?pose:'idle')+'">'+
       '<defs>'+tint(uid+'-hair',a.hc)+tint(uid+'-clothes',a.color)+tint(uid+'-pants','#a69a81')+'<clipPath id="'+uid+'-seat"><path d="M0 0h444v552H0z"/></clipPath></defs><g class="doll-person"'+transport+'>'+
       accessory('bag')+(!short&&extra?image('hairstyles','hair_bonus/'+extra,hair):'')+
       (short?'':image('hairstyles','hair_back/'+rear,hair))+image('bodies','body/'+(skinValues[a.skin]||2))+

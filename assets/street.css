@@ -35,7 +35,7 @@
 .ride-modes{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
 .ride-modes button{font-size:.7rem;padding:3px}.ride-modes svg{display:block;width:30px;height:26px;margin:auto}
 .ride-modes [aria-pressed=true]{background:#ddeacb;border-color:#6d8664}
-.route-traveler svg{width:100%;height:100%;filter:drop-shadow(0 2px 2px #3d453768)}
+.route-traveler > svg{display:block;width:100%;height:100%;filter:drop-shadow(0 2px 2px #3d453768)}
 .invitation{position:absolute;z-index:2;left:55%;bottom:8%;transform:translateX(-50%);width:min(390px,80%);box-sizing:border-box;padding:17px;display:flex;gap:12px;background:#fff8e8;border:1px solid #c4a77c;border-radius:14px;box-shadow:2px 8px 22px #57452d38}
 .invitation h2,.invitation p{margin:0 0 8px}.invitation img{width:40px}.invitation button{background:#fff9ec;border:1px solid #bba98f;border-radius:18px;padding:8px 12px;margin-right:6px;cursor:pointer}.invitation #accept{background:#435d49;color:white}
 .mist-fold{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -75,3 +75,5 @@
   .street-panel.folded #nav-panel-body{display:none}
   .street-page #street-map .leaflet-bottom.leaflet-right{bottom:calc(var(--navigation-panel-height,0px) + var(--credit-height,18px) + 8px)}
 }
+
+.route-traveler .doll-prop,.route-traveler [data-pose=cycling] .doll-person,.route-traveler [data-pose=scooter] .doll-person,.route-traveler [data-pose=driving] .doll-person{transform-box:view-box;transform-origin:0 0}

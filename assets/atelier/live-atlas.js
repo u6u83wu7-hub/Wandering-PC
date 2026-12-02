@@ -12,13 +12,17 @@ function setupTravelMap({trip,places,placeById,origin,distance,persist,arrival,o
   const walker=L.marker(pos,{icon:body(),interactive:false,zIndexOffset:1100}).addTo(map);
   const provider=new MockLocationProvider(pos);
   const camera=new MapCameraController(map,provider,tr.acceptedLostInvite&&!location.search.includes('free'));
-  provider.addEventListener('fix',()=>{if(walking)provider.onTravel?.();});
+  provider.addEventListener('fix',()=>{
+    pos=provider.position.slice();tr.position=pos;walker.setLatLng(pos);
+    if(walking)provider.onTravel?.();
+  });
   cameraLab(camera);
   let pathLine=null,originalLine=null;
   const say=s=>el('scene-status').textContent=s;
   const pool=new Map([...localShops,...data.pois].map(p=>[p.id,p]));
   for(const p of places)if(!p.fictional&&!p.id.startsWith('osm-')&&!data.pois.some(q=>q.name===p.name&&distance(coord(q),coord(p))<100))pool.set(p.id,p);
-  const track=tr.streetPath||[],prefix=[0];
+  const destination=tr.streetPath?.at(-1);
+  let track=tr.streetPath||[],prefix=[0],routeRequest=0;
   for(let i=1;i<track.length;i++)prefix.push(prefix[i-1]+distance(track[i-1],track[i]));
   function project(p,firstSegment=1){
     const scale=Math.cos(p[0]*Math.PI/180);let best={gap:Infinity,along:0};
@@ -39,11 +43,12 @@ function setupTravelMap({trip,places,placeById,origin,distance,persist,arrival,o
   }
   const measurements=new Map();
   function candidates(){
+    if(mode==='along'&&!originalLine)return [];
     const here=mode==='along'?progress:null;
     return [...new Map([...pool,...extra.map(p=>[p.id,p])]).values()].map(p=>{
       const d=distance(pos,coord(p));if(here){if(!measurements.has(p.id))measurements.set(p.id,project(coord(p),here.i));
         const m=measurements.get(p.id);return {p,d,ahead:m.along-here.along,gap:m.gap};}return {p,d};
-    }).filter(x=>mode==='along'?x.ahead>=0&&x.gap<=100&&x.p.id!==tr.destination:x.d<=radius).sort((a,b)=>here?a.ahead-b.ahead:a.d-b.d);
+    }).filter(x=>mode==='along'?x.ahead>0&&x.gap<=100&&x.p.id!==tr.destination:x.d<=radius).sort((a,b)=>here?a.ahead-b.ahead:a.d-b.d);
   }
   function drawPins(){
     icons.clearLayers();const occupied=[];
@@ -82,29 +87,33 @@ function setupTravelMap({trip,places,placeById,origin,distance,persist,arrival,o
     box.innerHTML='<button class="close" aria-label="關閉">×</button><small>'+esc(style[p.kind]||'街區地點')+'</small><h2>'+esc(p.name)+'</h2><p>直線約 '+Math.round(distance(pos,coord(p)))+' 公尺</p><button class="primary">'+(seen(p)?'再走到這裡':'沿街前往')+'</button>';
     box.querySelector('.close').onclick=close;box.querySelector('.primary').onclick=()=>walk(coord(p),p,source);
   }
-  function stop(){
-    provider.stop();version++;cancelAnimationFrame(frame);walking=false;el('pause-walk').hidden=true;
+  function stop(replan=true){
+    provider.stop();version++;cancelAnimationFrame(frame);const wasWalking=walking;walking=false;if(replan&&wasWalking&&mode==='along')drawAlong();el('pause-walk').hidden=true;
     if(pathLine){map.removeLayer(pathLine);pathLine=null;}persist();
   }
-  async function walk(end,p=null,source='nearby'){
-    if(tr.state==='finished'){say('這趟旅程已完成，請先開始新旅程。');return;}
-    stop();close();const seq=version;walking=true;el('pause-walk').hidden=false;say('正在尋找可步行的街道…');
-    try{
-      let line=router.local(pos,end);
+  async function road(start,end){
+      let line=router.local(start,end);
       if(!line){
-        const coords=[pos,end].map(([lat,lon])=>lon+','+lat).join(';');
+        const coords=[start,end].map(([lat,lon])=>lon+','+lat).join(';');
         const res=await fetch('https://routing.openstreetmap.de/routed-foot/route/v1/driving/'+coords+'?overview=full&geometries=geojson',{signal:AbortSignal.timeout(12000)});
         if(!res.ok)throw Error();const route=(await res.json()).routes?.[0];if(!route)throw Error();
         line=route.geometry.coordinates.map(([lng,lat])=>[lat,lng]);
-        if(distance(pos,line[0])>75||distance(end,line.at(-1))>75)throw Error();
+        if(distance(start,line[0])>75||distance(end,line.at(-1))>75)throw Error();
       }
+      return line;
+  }
+  async function walk(end,p=null,source='nearby'){
+    if(tr.state==='finished'){say('這趟旅程已完成，請先開始新旅程。');return;}
+    stop(false);originalLine?.remove();originalLine=null;close();const seq=version;walking=true;el('pause-walk').hidden=false;say('正在尋找可步行的街道…');
+    try{
+      const line=await road(pos,end);
       if(seq!==version)return;
       const steps=[0];for(let i=1;i<line.length;i++)steps[i]=steps[i-1]+distance(line[i-1],line[i]);
       const total=steps.at(-1),start=performance.now();let edge=1,cameraAt=-Infinity;
-      pathLine=L.polyline(line,{color:'#a04728',weight:4,dashArray:'5 8',interactive:false}).addTo(map);
+      pathLine=L.polyline(line,{color:mode==='along'?'#587452':'#a04728',weight:4,dashArray:'5 8',interactive:false}).addTo(map);
       tr.started=true;if(p){tr.waypoint=p.id;tr.waypointSource=source;}say((p?'前往'+p.name:'沿街移動')+' · 步行路徑 '+Math.round(total)+' 公尺');
       provider.onTravel=()=>{
-        pos=provider.position;tr.position=pos;walker.setLatLng(pos);trimGreen();
+        trimGreen();
         const match=locateOnRoute(map,pos,line,distance,edge);if(match){edge=match.index;pathLine.setLatLngs([pos,...line.slice(edge)]);}
         if(performance.now()-lastSave>650){lastSave=performance.now();tr.track=[...(tr.track||[]),pos].slice(-2000);persist();}
       };
@@ -127,14 +136,39 @@ function setupTravelMap({trip,places,placeById,origin,distance,persist,arrival,o
     const bounds=L.latLng(pos).toBounds(radius*2);
     map.setView(pos,map.getBoundsZoom(bounds,false,L.point(28,28)),{animate:false});
   }
+  async function drawAlong(){
+    const request=++routeRequest,here=walker.getLatLng(),start=[here.lat,here.lng];
+    try{
+      const bearing=provider.heading*Math.PI/180;
+      const ahead=[start[0]+450*Math.cos(bearing)/111320,start[1]+450*Math.sin(bearing)/(111320*Math.cos(start[0]*Math.PI/180))];
+      const line=await road(start,destination||ahead);
+      if(request!==routeRequest||mode!=='along'||walking)return;
+      track=[start,...line];prefix=[0];
+      for(let i=1;i<track.length;i++)prefix.push(prefix[i-1]+distance(track[i-1],track[i]));
+      measurements.clear();progress=project(start);
+      originalLine?.remove();
+      originalLine=L.polyline(track,{color:'#587452',dashArray:'7 5',interactive:false}).addTo(map);
+      drawPins();refreshArea();say('已從目前位置更新順路路線與沿途景點。');
+    }catch{
+      if(request===routeRequest&&mode==='along'){mode='nearby';controls();drawPins();say('目前位置無法接到目的地的步行路線。');}
+    }
+  }
   function controls(){
     fog.hidden=mode!=='nearby';
     rangeCircle.setRadius(radius);
     if(mode==='nearby')rangeCircle.addTo(map);else rangeCircle.remove();
     chips('modes',[['nearby','附近探索'],['along','順路看看']],mode,v=>{
-      if(v==='along'&&track.length<2){say('先在導航頁規劃目的地，就能沿整條路線探索。');return;}
-      mode=v;close();if(originalLine){map.removeLayer(originalLine);originalLine=null;}
-      if(v==='along'){const rest=[progress.point,...track.slice(progress.i)];originalLine=L.polyline(rest,{color:'#587452',dashArray:'7 5',interactive:false}).addTo(map);}
+
+      routeRequest++;mode=v;close();if(originalLine){map.removeLayer(originalLine);originalLine=null;}
+      if(v==='along'){
+        if(walking){
+          stop(false);
+          delete tr.waypoint;delete tr.waypointSource;persist();
+        }
+        measurements.clear();icons.clearLayers();selected=null;previousPick='';
+        map.panTo(pos,{animate:false});
+        drawAlong();
+      }
     });
     el('ranges').hidden=mode==='along';chips('ranges',[300,500,1000].map(x=>[x,x+' m']),radius,v=>{radius=v;frameRange();});
     chips('interests',['全部',...Object.keys(kinds)].map(x=>[x,x]),mood,v=>mood=v);
