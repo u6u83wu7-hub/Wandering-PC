@@ -16,6 +16,15 @@ function setupStreetMap({trip,places,placeById,origin,distance,persist,startTrip
     layout.style.setProperty('--navigation-panel-height',panel.offsetHeight+'px');
   });
   panelResize.observe(panel);
+  const attribution=map.attributionControl.getContainer();
+  const creditResize=new ResizeObserver(()=>layout.style.setProperty('--credit-height',attribution.offsetHeight+'px'));
+  creditResize.observe(attribution);
+  el('fold-panel').onclick=()=>{
+    const folded=panel.classList.toggle('folded');
+    el('fold-panel').textContent=folded?'展開面板 ⌃':'收起面板 ⌄';
+    el('fold-panel').setAttribute('aria-expanded',String(!folded));
+    panel.scrollTop=0;
+  };
   const provider=new MockLocationProvider(pos);
   const restore=new URLSearchParams(location.search).has('resume');
   const camera=new MapCameraController(map,provider,restore);

@@ -14,7 +14,7 @@
   <a class="avatar-link" href="avatar.html" aria-label="我的旅人"><span id="header-avatar"></span><small>我的旅人</small></a>
 </header>
 <main class="street-layout">
-<aside class="street-panel">
+<aside class="street-panel"><button id="fold-panel" type="button" aria-controls="nav-panel-body" aria-expanded="true">收起面板 ⌄</button><div id="nav-panel-body">
 <div id="route-editor"><h1>今天想去哪裡？</h1>
 
 <button id="start-pin">選擇出發地</button><label for="dest">目的地</label><select id="dest"></select>
@@ -24,7 +24,7 @@
 <strong id="next-step" hidden></strong><p role="status" id="nav-status"></p>
 <div class="mobile-route-tools"><button id="lost-now">我迷路了</button><button id="toggle-tools" aria-controls="route-tools" aria-expanded="false">更多</button></div><div id="route-tools"><div class="street-actions"><button id="edit-route" aria-controls="route-editor">更改目的地</button><button id="gps">跟隨我的位置</button><button id="finish">結束並寫遊記</button></div>
 <details id="simulation"><summary>模擬模式</summary><div class="street-actions"><button id="play-route">沿路模擬</button><button id="pause-route">暫停／繼續</button><button id="simulate" aria-pressed="false">點地圖移動</button><button id="reset">重置旅程</button></div></details>
-</div></aside><section class="map-stage"><div id="street-map" aria-label="街道地圖"></div><section id="invitation" hidden class="invitation" aria-labelledby="invite-title"><img src="assets/map/markers/flag.svg" alt=""><div><h2 id="invite-title">咦，好像走偏了。</h2><p>也許風景就在這條街上。要去看看嗎？</p><button id="accept">我迷路了 · 看看附近</button><button id="decline">繼續導航</button></div></section></section>
+</div></div></aside><section class="map-stage"><div id="street-map" aria-label="街道地圖"></div><section id="invitation" hidden class="invitation" aria-labelledby="invite-title"><img src="assets/map/markers/flag.svg" alt=""><div><h2 id="invite-title">咦，好像走偏了。</h2><p>也許風景就在這條街上。要去看看嗎？</p><button id="accept">我迷路了 · 看看附近</button><button id="decline">繼續導航</button></div></section></section>
 </main>
 <script src="assets/leaflet.js"></script><script src="assets/leaflet-rotate.js"></script><script src="assets/map-camera.js"></script>
 <script src="assets/avatar.js"></script><script src="assets/illustrations.js"></script><script src="assets/local-shops.js"></script><script src="assets/demo-streets.js"></script><script src="assets/atelier/district.js"></script><script src="assets/atelier/walk-router.js"></script><script src="assets/atelier/world-streets.js"></script><script src="assets/atelier/ink-map.js"></script><script src="assets/street.js"></script><script src="assets/app.js"></script>

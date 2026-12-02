@@ -67,4 +67,11 @@
  .guiding .mobile-route-tools [aria-expanded=true]{background:#e5ecd9;border-radius:8px}
 }
 
-@media(max-width:700px){.street-page #street-map .leaflet-bottom.leaflet-right{bottom:calc(var(--navigation-panel-height,0px) + 8px)}}
+#fold-panel{display:none}
+#nav-panel-body{display:contents}
+@media(max-width:700px){
+  .street-panel{bottom:calc(var(--credit-height,18px) + 4px)}
+  #fold-panel{display:block;grid-column:1/-1;justify-self:center;position:sticky;top:0;z-index:1;min-height:32px;padding:4px 14px;color:#39583d;background:#fffbef;border-radius:16px}
+  .street-panel.folded #nav-panel-body{display:none}
+  .street-page #street-map .leaflet-bottom.leaflet-right{bottom:calc(var(--navigation-panel-height,0px) + var(--credit-height,18px) + 8px)}
+}

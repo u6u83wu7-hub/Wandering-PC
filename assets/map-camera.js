@@ -54,6 +54,7 @@ class MapCameraController {
       rotate.textContent=icon;
     }
     this.compass.innerHTML='<span>▲</span>';
+    map.attributionControl.setPosition('bottomleft');
     this.track=control('bottomright','重新定位或切換追蹤',()=>this.recenter());
     const free=()=>{this.mode='FREE_CAMERA';this.draw();};
     map.on('dragstart',free);
