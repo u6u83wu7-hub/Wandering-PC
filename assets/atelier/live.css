@@ -14,10 +14,12 @@
  .atlas .dial{min-width:48px}.atlas .zoom-bar button,.atlas .map-dock a,.atlas .map-dock button,.atlas .slip button{min-height:44px;touch-action:manipulation}
  .atlas .map-dock{left:8px;right:8px;bottom:max(6px,env(safe-area-inset-bottom));justify-content:space-around;flex-wrap:wrap;gap:2px 6px;padding:1px 5px}
  .atlas .map-dock a,.atlas .map-dock button{display:inline-flex;align-items:center}
- .atlas .journey-line{bottom:59px;pointer-events:none;max-width:90%}
+ .atlas .journey-line{pointer-events:auto;touch-action:none;max-width:calc(100% - 24px);border-radius:10px;background:#fff9ed;box-shadow:0 1px 6px #63523428}.viewport:has(.adventure-sheet:is([data-level="1"],[data-level="2"])) .journey-line{visibility:hidden}
  .atlas .slip{bottom:62px;z-index:820;max-height:48dvh;overflow:auto;overscroll-behavior:contain}
  .atlas .viewport:has(.slip:not([hidden])) .journey-line{visibility:hidden}
  .atlas .close{min-width:44px}
 }
 
 .atlas .shop-front{width:52px;height:52px}.range-fog{position:absolute;inset:0;pointer-events:none;z-index:450;width:100%;height:100%;filter:blur(2px)}
+
+@media(max-width:700px){.atlas .map-dock>.journey-line{position:absolute;left:0;bottom:calc(100% + 8px);width:max-content;max-width:100%;pointer-events:auto;touch-action:none}}

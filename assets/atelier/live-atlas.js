@@ -18,7 +18,21 @@ function setupTravelMap({trip,places,placeById,origin,distance,persist,arrival,c
   });
   cameraLab(camera);
   let pathLine=null,originalLine=null;
-  const say=s=>el('scene-status').textContent=s;
+  const notice=el('scene-status'),dock=document.querySelector('.map-dock');
+  let expiry,swipeStart;
+  function dismissNotice(){clearTimeout(expiry);notice.hidden=true;}
+  function say(message){
+    clearTimeout(expiry);notice.textContent=message;notice.hidden=false;
+    expiry=setTimeout(dismissNotice,3500);
+  }
+  notice.addEventListener('pointerdown',e=>{swipeStart=e.clientY;notice.setPointerCapture(e.pointerId);});
+  notice.addEventListener('pointerup',e=>{if(e.clientY-swipeStart>22)dismissNotice();swipeStart=null;});
+  const phoneLayout=matchMedia('(max-width:700px)');
+  const originalParent=notice.parentElement;
+  function anchorNotice(){(phoneLayout.matches?dock:originalParent).append(notice);}
+  phoneLayout.addEventListener('change',anchorNotice);
+  anchorNotice();say(notice.textContent);
+
   const pool=new Map([...localShops,...data.pois].map(p=>[p.id,p]));
   for(const p of places)if(!p.fictional&&!p.id.startsWith('osm-')&&!data.pois.some(q=>q.name===p.name&&distance(coord(q),coord(p))<100))pool.set(p.id,p);
   const destination=tr.streetPath?.at(-1);
