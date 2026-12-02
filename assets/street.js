@@ -10,6 +10,12 @@ function setupStreetMap({trip,places,placeById,origin,distance,persist,startTrip
   const travelerIcon=()=>L.divIcon({className:'route-traveler',html:Avatar.svg(trip().avatar||Avatar.load(),el('transport').value||'walking'),iconSize:[38,51],iconAnchor:[19,48]});
   const user=L.marker(pos,{icon:travelerIcon(),zIndexOffset:500}).addTo(map).bindTooltip('目前位置');
   window.addEventListener('traveler-look',()=>user.setIcon(travelerIcon()));
+  const panel=document.querySelector('.street-panel');
+  const layout=panel.parentElement;
+  const panelResize=new ResizeObserver(()=>{
+    layout.style.setProperty('--navigation-panel-height',panel.offsetHeight+'px');
+  });
+  panelResize.observe(panel);
   const provider=new MockLocationProvider(pos);
   const restore=new URLSearchParams(location.search).has('resume');
   const camera=new MapCameraController(map,provider,restore);

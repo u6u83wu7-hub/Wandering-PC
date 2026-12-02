@@ -66,3 +66,5 @@
  .guiding .street-panel .street-actions{grid-column:1/-1}
  .guiding .mobile-route-tools [aria-expanded=true]{background:#e5ecd9;border-radius:8px}
 }
+
+@media(max-width:700px){.street-page #street-map .leaflet-bottom.leaflet-right{bottom:calc(var(--navigation-panel-height,0px) + 8px)}}
