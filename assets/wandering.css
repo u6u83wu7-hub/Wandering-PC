@@ -1,0 +1,179 @@
+:root {
+  --field-paper:#faf3e5; --field-cream:#fff9ee; --field-green:#435d49;
+  --field-sage:#a6b795; --field-peach:#dca98b; --field-blue:#91acba;
+  --field-ink:#334538; --field-line:#d9c9ab; --field-shadow:0 10px 28px #4032201a;
+  --field-serif:"Noto Serif TC", Georgia, "PMingLiU", serif;
+  --field-sans:"Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+body {font-family:var(--field-sans);color:var(--field-ink);background-color:var(--field-paper)}
+h1,h2,h3 {font-family:var(--field-serif)}
+.btn {transition:transform .2s,background .2s,box-shadow .2s}
+.btn:not(:disabled):hover {transform:translateY(-3px);box-shadow:var(--field-shadow)}
+.btn:not(:disabled):active {transform:scale(.97)}
+:focus-visible {outline:2px solid #55735d;outline-offset:4px}
+[hidden] {display:none!important}
+.field-page {margin:0;min-height:100dvh}
+.field-page .site-head {position:relative;z-index:2;min-height:72px;background:var(--field-cream)}
+.field-page .avatar-link {margin-left:auto}
+.field-layout {display:grid;grid-template-columns:minmax(285px,330px) minmax(0,1fr);height:calc(100dvh - 72px);min-height:625px}
+.field-panel {padding:30px clamp(20px,2.5vw,38px) 24px;background:repeating-linear-gradient(0deg,#f6edda66 0 1px,transparent 1px 4px),var(--field-cream);overflow:auto;z-index:1;border-right:1px solid var(--field-line)}
+.field-intro {border-bottom:1px solid var(--field-line);padding-bottom:22px;margin-bottom:20px}
+.field-intro .mini,.map-label .mini {font-size:.65rem;letter-spacing:.21em;color:#546b5a}
+.field-intro h1 {font-size:clamp(29px,3.4vw,49px);line-height:1.23;letter-spacing:-.045em;margin:12px 0}
+.field-intro p {font-size:.88rem;margin:0;line-height:1.7;color:#536556}
+.field-panel>.field {font-size:.8rem;margin-top:16px}
+.field-panel .inp {width:100%;border:1px solid var(--field-line);background:#fffdf7;font-size:.85rem;min-height:42px;padding:7px 9px}
+.mode-tiles {display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0 18px}
+.mode-tiles button,.segmented button,.interest-row button {font:inherit;color:inherit;background:transparent;border:1px solid transparent;cursor:pointer}
+.mode-tiles button {display:grid;justify-items:center;gap:4px;font-size:.68rem;padding:6px 1px;border-radius:13px}
+.mode-tiles button svg {width:32px;height:29px}
+.mode-tiles button[aria-pressed="true"],.segmented button[aria-pressed="true"],.interest-row button[aria-pressed="true"] {background:#e3eadb;border-color:#a9b79d;color:#2c4938}
+.field-panel .primary,.place-detail .primary {background:var(--field-green);color:#fffbef;border-color:var(--field-green)}
+.start-button {width:100%;justify-content:center}
+.route-ticket {margin:20px 0 14px;padding:15px 12px;background:#f3e5cb;border-top:1px dashed #b49c7a;border-bottom:1px dashed #b49c7a}
+.route-ticket h2 {font-size:1.05rem;margin:4px 0}
+.route-ticket p {margin:5px 0}
+.route-tools {display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.route-tools .btn {font-size:.7rem;padding:5px 8px}
+.field-note {font-size:.77rem;line-height:1.65;color:#526553}
+.field-links {display:flex;flex-wrap:wrap;gap:12px;font-size:.83rem;margin-top:14px}
+.field-links a {text-decoration:underline;text-underline-offset:4px}
+.field-links b {display:inline-grid;place-items:center;border-radius:1em;background:#e5bda1;padding:2px 7px}
+.field-map {position:relative;isolation:isolate;overflow:hidden;background:#dce3d5;min-width:0}
+#map-base,#map-lines,#map-mist,#map-markers,.edge-mist,.transition-cloud {position:absolute;inset:0;width:100%;height:100%}
+#map-base {background:url("field-map.svg") center / 100% 100% no-repeat}
+#map-lines,#map-mist,#map-markers,.edge-mist,.transition-cloud {pointer-events:none}
+.exploration #map-base {filter:sepia(.23) saturate(1.32)}
+.exploration .field-panel {background-color:#fff4e0}
+.map-label {position:absolute;left:24px;top:22px;padding:10px 15px;background:#fffbefed;border:1px solid #b1bfa8;border-radius:3px;box-shadow:var(--field-shadow);pointer-events:none}
+.map-label strong {display:block;font-family:var(--field-serif);font-size:1.02rem}
+.map-compass {position:absolute;right:25px;top:24px;color:#476251;text-align:center;font-family:Georgia,serif;line-height:1.05;font-size:1.25rem;pointer-events:none}
+.map-disclosure {position:absolute;right:13px;bottom:10px;font-size:.68rem;background:#fff9ef;border-radius:4px;padding:3px 7px}
+.map-instruction {position:absolute;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fffaf0;padding:8px 15px;border-radius:2rem;font-size:.8rem;box-shadow:var(--field-shadow);pointer-events:none}
+.field-marker {position:absolute;transform:translate(-50%,-50%);width:37px;height:37px;display:grid;place-items:center}
+.field-marker svg {width:100%;height:100%;overflow:visible}
+.traveler-marker {width:56px;height:61px;pointer-events:none;z-index:2;filter:drop-shadow(1px 2px 2px #47352055)}
+.destination-marker {width:35px;height:35px;background:#fffaf0b0;border-radius:50%}
+.planned-line,.walk-track,.detour-line {fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.planned-line {stroke:#386d59;stroke-width:5;stroke-dasharray:10 6}
+.off-route .planned-line {opacity:.46}
+.walk-track {stroke:#bd795d;stroke-width:3;stroke-dasharray:2 6}
+.detour-line {stroke:#a86955;stroke-width:3}
+.search-ring {fill:#dfc48735;stroke:#957950;stroke-width:1.5;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}
+.place-marker {z-index:1;pointer-events:auto;width:41px;height:41px;border:1px solid #bdac8d;background:#fff7e5;border-radius:45% 49% 43% 48%;padding:5px;cursor:pointer;box-shadow:1px 4px 8px #735d3544;transition:transform .2s,background .2s}
+.place-marker:hover,.place-marker:focus-visible,.place-marker.selected {transform:translate(-50%,-58%) scale(1.12);background:#ffe3a8;z-index:3}
+.place-marker.visited {background:#e4ead5;width:47px;height:47px;padding:2px}
+.edge-mist {opacity:0;z-index:3;background:radial-gradient(ellipse at 50% 50%,transparent 46%,#fffdf2db 100%);transition:opacity .6s}
+.off-route .edge-mist {opacity:1}
+.lost-note,.place-detail {position:absolute;bottom:36px;left:50%;transform:translateX(-50%);z-index:4;width:min(460px,calc(100% - 32px));padding:19px 22px;background:#fff8e8;border:1px solid #c9b18c;border-radius:5px;box-shadow:var(--field-shadow)}
+.lost-note h2,.place-detail h2 {font-size:1.24rem;margin:4px 0}
+.lost-note p,.place-detail p {font-size:.83rem;margin:5px 0 10px}
+.transition-cloud {opacity:0;z-index:8;overflow:hidden;background:#fff7e8}
+.transition-cloud i {position:absolute;width:110%;height:87%;background:radial-gradient(ellipse at 48% 50%,#fffdf7 15%,#fff6d7bb 44%,transparent 70%);filter:blur(22px)}
+.transition-cloud i:nth-child(1){left:-42%;top:-29%;--drift:30%}
+.transition-cloud i:nth-child(2){right:-45%;bottom:-26%;--drift:-30%}
+.transition-cloud i:nth-child(3){left:0;top:14%;--drift:10%}
+.leaving .transition-cloud {animation:cover-map .72s ease-in forwards}
+.arriving .transition-cloud {animation:clear-map 1.05s ease-out both}
+.leaving .transition-cloud i,.arriving .transition-cloud i {animation:cloud-drift .85s ease both}
+.arriving .place-marker {animation:pin-reveal .38s calc(.37s + var(--reveal)) ease both}
+@keyframes cover-map {to{opacity:1}}
+@keyframes clear-map {from{opacity:1}to{opacity:0}}
+@keyframes cloud-drift {to{transform:translateX(var(--drift)) scale(1.27)}}
+@keyframes pin-reveal {from{opacity:0;transform:translate(-50%,-31%) scale(.88)}}
+.segmented {display:flex;gap:5px}
+.segmented button {flex:1;border-radius:999px;padding:7px 5px;font-size:.83rem;border-color:#d8c5a8}
+.radius-row {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px;margin-top:10px;font-size:.8rem}
+.interest-row {display:flex;flex-wrap:wrap;gap:4px;margin-top:10px}
+.interest-row button {display:inline-flex;align-items:center;gap:3px;border-radius:999px;padding:3px 6px;font-size:.72rem}
+.interest-row svg {width:17px;height:17px}
+.recommend {margin-top:14px;background:#f1e1c4;border:1px solid #dbc4a3;padding:11px 12px;transform:rotate(-.35deg)}
+.recommend h2 {font-size:1rem;margin:4px 0 9px}
+.recommend-options {display:flex;gap:6px;margin-bottom:7px}
+.recommend .btn {font-size:.8rem;min-height:34px}
+#recommend-status:empty {display:none}
+.place-detail {display:grid;grid-template-columns:62px 1fr;gap:12px}
+.place-illustration {width:62px;height:66px;background:#f2e1c4;border-radius:4px;padding:7px}
+.place-illustration svg {width:100%;height:100%}
+#close-place {position:absolute;top:7px;right:9px;border:0;background:none;font-size:22px;color:inherit;cursor:pointer}
+.arrival-dialog {background:#fff8e9;border:1px solid #c0a884;box-shadow:var(--field-shadow);border-radius:7px;margin:auto auto 16px;max-width:min(520px,calc(100% - 24px));max-height:85dvh}
+.arrival-dialog .photo-preview img {width:64px;height:52px;object-fit:cover}
+.trip-sticker svg {width:50px;height:50px}
+.journal-board {background:linear-gradient(90deg,transparent 49.8%,#b8976a42 50%,#fff8de55 50.5%,transparent 51%),repeating-linear-gradient(0deg,#ab8b5717 0 1px,transparent 1px 5px),#ecd9b6;border:1px solid #ba9e76;border-radius:6px 12px 12px 6px;box-shadow:8px 10px 0 #d4bc91,0 18px 33px #5b442e33}
+.journal-board::before {content:"";position:absolute;inset:0;background:url("botanical.svg") right bottom / min(36%,230px) auto no-repeat;opacity:.32;pointer-events:none}
+.journal-board .scrap-photo:nth-child(3n+2) {margin-top:22px}
+.journal-board .scrap-photo::before {background:#d6a886b9}
+.journal-board .journal-story {clip-path:polygon(0 2%,23% 0,49% 2%,79% 0,100% 2%,99% 98%,83% 100%,62% 98%,37% 100%,19% 98%,0 100%);background:#fff6e1}
+.journal-board .blank svg {width:75px;height:82px}
+.collection-item {position:relative;background:linear-gradient(90deg,#c0986b 12px,#f1ddbb 12px);padding-left:26px}
+.collection-avatar {display:block;width:55px}
+@media(max-width:680px) {
+  .field-page .site-head {min-height:58px;padding:7px 12px;display:flex;flex-wrap:wrap;gap:9px}
+  .field-page .nav-links {display:flex;gap:5px;order:0;font-size:.75rem}
+  .field-page .nav-links a {padding:4px}
+  .field-page .brand {font-size:.98rem;gap:5px}
+  .field-page .brand small,.field-page .avatar-link small {display:none}
+  .field-layout {height:auto;min-height:0;display:flex;flex-direction:column}
+  .field-panel {overflow:visible;padding:15px 16px;border:0}
+  .field-intro {padding-bottom:10px;margin-bottom:9px}
+  .field-intro h1 {font-size:25px;margin:3px 0}
+  .field-intro br {display:none}
+  .field-panel>.field {margin-top:8px}
+  .mode-tiles {margin:3px 0 7px}
+  .mode-tiles button svg {width:23px;height:22px}
+  .route-ticket {margin:9px 0;padding:7px 10px}
+  .field-links {margin-top:7px}
+  .field-map {height:460px}
+  .exploration .field-map {order:-1;height:475px}
+  .map-label {left:10px;top:10px;padding:5px 9px}
+  .map-compass {top:10px;right:10px}
+  .place-detail,.lost-note {padding:11px 13px;bottom:24px}
+  .place-detail {grid-template-columns:44px 1fr}
+  .place-illustration {width:44px;height:48px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+@media print {.journal-board {box-shadow:none}.journal-board::before {opacity:.15}}
+@media(min-width:681px) {
+  .field-page {height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+  .field-layout {height:auto;min-height:0}
+}
+.exploration .field-intro h1 {font-size:clamp(25px,2.7vw,37px)}
+.journal-route-stamp {position:absolute;top:142px;right:5%;width:24%;max-width:270px;transform:rotate(5deg);background:#f9efd8;border:1px dashed #b39671;padding:11px 16px;color:#596b51}
+.journal-route-stamp svg {display:block;width:100%;height:94px}
+.journal-route-stamp .mini {letter-spacing:.12em}
+#visits .visit-card {border-left:3px solid #b69b74;border-radius:4px 13px 13px 4px;background:#fff7e6}
+@media(max-width:680px) {
+  .field-page .site-head {flex-wrap:nowrap}
+  .field-page .nav-links {width:auto;flex:1;overflow:visible}
+  .field-page .avatar-link span {width:36px;height:36px}
+  .exploration .field-map {height:390px}
+  .journal-route-stamp {position:relative;top:auto;right:auto;width:67%;margin:14px 0 11px auto}
+}
+@media(max-width:680px) {
+  body:not(.field-page) .site-head {display:grid;grid-template-columns:1fr auto;gap:5px;padding:8px 14px}
+  body:not(.field-page) .site-head .brand {grid-column:1;grid-row:1}
+  body:not(.field-page) .site-head .avatar-link {grid-column:2;grid-row:1}
+  body:not(.field-page) .site-head .avatar-link span {width:36px;height:36px}
+  body:not(.field-page) .site-head .nav-links {grid-column:1/-1;grid-row:2;width:auto}
+}
+.route-tools .finish-nav {color:#783e30;border-color:#bc806d;background:#fff2e6;font-weight:700}
+.map-postcard {position:absolute;right:57px;top:25px;z-index:1;width:clamp(115px,15vw,200px);margin:0;padding:7px 7px 5px;background:#fff9e9;border:1px solid #d6bf97;box-shadow:2px 5px 15px #57402132;transform:rotate(4deg);pointer-events:none}
+.map-postcard::before,.journal-specimen::before {content:"";position:absolute;z-index:1;top:-7px;left:30%;width:42%;height:15px;background:#dfb884bd;transform:rotate(-8deg);clip-path:polygon(2% 0,98% 4%,95% 27%,100% 60%,97% 100%,0 94%,4% 55%,0 31%)}
+.map-postcard img {display:block;width:100%;height:auto;aspect-ratio:1.58;object-fit:cover}
+.map-postcard figcaption,.journal-specimen figcaption {font-family:var(--field-serif);font-size:.75rem;color:#4f5a43;text-align:center;padding-top:4px;letter-spacing:.08em}
+.botanical-postcard {background:#fbefd7;transform:rotate(5deg)}
+.botanical-postcard img {object-position:50% 40%;mix-blend-mode:multiply;aspect-ratio:1.35}
+.field-page .map-label {border-style:double;border-width:3px}
+.journal-specimen {position:relative;float:right;z-index:1;width:clamp(110px,13.5vw,195px);margin:115px 2% 11px 24px;padding:7px 7px 9px;background:#fbecd5;border:1px solid #c0a383;transform:rotate(7deg);box-shadow:3px 6px 11px #563b2236}
+.journal-specimen img {display:block;width:100%;height:clamp(110px,16vw,210px);object-fit:cover;object-position:center 36%;mix-blend-mode:multiply}
+.journal-board .journal-route-stamp {right:23%;max-width:210px}
+@media(max-width:680px) {
+  .map-postcard {right:38px;top:10px;width:83px;padding:4px}
+  .map-postcard figcaption,.journal-specimen figcaption {font-size:.62rem}
+  .map-postcard::before {top:-3px;height:8px}
+  .journal-specimen {width:77px;margin:2px 7px 10px 13px;padding:4px 4px 6px}
+  .journal-specimen img {height:78px}
+  .journal-board .journal-route-stamp {right:auto;clear:both}
+}

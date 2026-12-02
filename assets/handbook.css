@@ -1,0 +1,29 @@
+.step-ring{display:grid;place-items:center;width:26px;height:26px;position:absolute;z-index:5;color:#735b31;border:2px dashed #9b763e;border-radius:50%;background:#f9e9ad80;pointer-events:none}
+.exploration #close-place{position:static;width:auto;height:auto;padding:5px 10px;font:inherit;font-size:.82rem;background:#fffaf0;border:1px solid #bdad91;border-radius:16px;grid-column:2;justify-self:start}
+.exploration .place-detail{z-index:15}.exploration .place-detail h2{padding-right:0}
+@media(min-width:681px){.exploration .place-detail{transform:none;bottom:auto;width:min(340px,45vw)}}
+@media(max-width:680px){.exploration .field-map .place-detail{top:auto!important;left:50%!important;bottom:6px;width:calc(100% - 16px);max-height:40%;overflow:auto}}
+.arrival-writing{margin:12px 0}.arrival-writing summary{cursor:pointer;font-weight:700}
+.travel-book{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:1040px;margin:25px auto 8px;background:#fff9ea;border:7px solid #617767;border-radius:9px 15px 15px 9px;box-shadow:0 5px 0 #d6c9ad,0 8px 0 #9c947e,0 15px 30px #383d3526;color:#454334}
+.folio{position:relative;min-width:0;min-height:385px;padding:clamp(22px,4vw,52px);background-color:#fffaf0}
+.left-leaf{background:linear-gradient(90deg,transparent 94%,#6e634323),repeating-linear-gradient(transparent 0 31px,#b5b69b35 31px 32px),#fffaf0}
+.right-leaf{background:linear-gradient(90deg,#766b5426,transparent 6%),#f8efdc;display:flex;align-content:center;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px}
+.folio h2{font-family:serif;font-size:clamp(26px,3vw,43px);line-height:1.25;margin:24px 0}.folio small,.book-nav{color:#677967}
+.folio p{font-size:1rem;line-height:2;white-space:pre-wrap}.folio [contenteditable]:focus{outline:2px solid #99ac8c;outline-offset:4px}
+.folio button,.book-nav button{cursor:pointer;border:1px solid #c1b69f;border-radius:6px;padding:6px 10px;background:#fffaf0;color:#4d644d}
+.book-nav{display:flex;justify-content:center;align-items:center;gap:20px;margin:22px}.book-nav button:disabled{opacity:.4}
+.book-photo{position:relative;width:min(220px,90%);margin:4px;padding:8px;background:white;box-shadow:1px 4px 10px #64584135;transform:rotate(-3deg)}.book-photo:nth-child(even){transform:rotate(3deg)}
+.book-photo:before{content:'';position:absolute;top:-7px;left:30%;width:40%;height:16px;z-index:1;pointer-events:none;background:#bac999aa;transform:rotate(5deg)}
+.book-photo button[data-photo]{display:block;padding:0;border:0;width:100%}.book-photo img{display:block;width:100%;max-height:230px;object-fit:cover}.book-photo figcaption{font-size:.78rem;padding-top:6px}
+.field-sketch{width:64%;height:240px;display:grid;place-items:center;background:url("botanical.svg") left bottom/auto 75% no-repeat}.field-sketch svg{width:100%;height:100%}
+.ink-seal{display:inline-block;color:#936146;border:3px double #a47158;border-radius:35%;padding:7px 12px;transform:rotate(-6deg);font-family:serif}.folio .journal-route-v2{position:static;max-width:190px}
+#rewrite-preview:not(:empty){border-left:3px solid #c09765;padding-left:10px}.print-leaves{display:none}
+@media(max-width:680px){.travel-book{grid-template-columns:1fr}.folio{min-height:145px}.right-leaf{border-top:1px dashed #bcba9c}.field-sketch{height:150px}}
+@media print{.journal-art .page-title,.journal-art #journal-status,.journal-art .travel-book,.journal-art .book-nav,.journal-art footer{display:none!important}.print-leaves{display:block}.print-spread{break-after:page;display:grid;grid-template-columns:1fr 1fr}.print-spread button:not([data-photo]),.print-spread input{display:none}}
+
+
+.exploration .clue-name{position:absolute;left:50%;top:100%;transform:translateX(-50%);width:max-content;max-width:95px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#453c29;background:#fff9e6;border:1px solid #c1ab85;border-radius:5px;padding:1px 4px;font:600 10px/1.4 sans-serif;pointer-events:none}
+.exploration .marker-nature:before{content:'';position:absolute;bottom:-4px;right:65%;width:36px;height:22px;background:url(trail-grass.svg) left bottom/cover no-repeat;pointer-events:none}
+.exploration .marker-coffee:before{content:'∿';position:absolute;bottom:87%;color:#86674f;transform:rotate(-75deg);pointer-events:none}
+.exploration .field-layout:has(.preview-open) .explore-controls,.exploration .field-layout:has(.preview-open) .compass-panel{visibility:hidden}
+@media(max-width:680px){.exploration .field-layout:has(.compass-panel[open]) .explore-controls{visibility:hidden}}

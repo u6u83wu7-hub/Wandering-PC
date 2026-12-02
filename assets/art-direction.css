@@ -1,0 +1,105 @@
+/* Shared inks and paper surfaces used by the recorded demo. */
+:root {--ink:#3c4a39;--red-ink:#8d5342;--paper-art:url("scrapbook/paper/old-paper.jpg")}
+.cover-leaf {background:#f8eddd}
+.cover-leaf::before {content:"";position:absolute;inset:0;background:var(--paper-art) center / 600px;opacity:.19;mix-blend-mode:multiply;pointer-events:none}
+.cover-header,.cover-copy,.cover-bookmarks {position:relative;z-index:1}
+.cover-pressed-rose {position:absolute;bottom:62px;right:19px;width:clamp(65px,10vw,146px);mix-blend-mode:multiply;transform:rotate(12deg);opacity:.8;pointer-events:none}
+.ink-marker {color:var(--ink);filter:sepia(.5)}
+.cover-avatar .paper-doll,.avatar-link .paper-doll {transform:none}
+
+.studio-art .avatar-stage {isolation:isolate;overflow:hidden;border-radius:5px;border:1px solid #b69b79;background:#e8dac3}
+.studio-art .avatar-stage::before {content:"";position:absolute;inset:0;z-index:-1;background:var(--paper-art) center / cover;opacity:.48;mix-blend-mode:multiply}
+.studio-art .avatar-stage #avatar-preview {position:relative;z-index:1;height:clamp(250px,38vw,440px)}
+.studio-art #avatar-preview svg {height:100%;width:100%;overflow:visible}
+.studio-art .avatar-stage .studio-rose {width:33%;position:absolute;bottom:26px;left:-1%;mix-blend-mode:multiply;transform:rotate(-12deg);opacity:.8;pointer-events:none}
+.studio-art .wardrobe-item {border-radius:4px;background:#fff7e9;padding:9px 5px}
+.studio-art .wardrobe-item.active {border-color:#657d61;background:#e3e9d5}
+.studio-art .wardrobe-item svg {height:111px}
+.studio-art .avatar-stage select {position:relative;z-index:1}
+.doll-person,.doll-prop {transform-box:fill-box;transform-origin:50% 91%}
+.paper-doll[data-pose="walking"] .doll-person,.paper-doll[data-pose="nature"] .doll-person {animation:paper-step .78s ease-in-out infinite alternate}
+.paper-doll[data-pose="coffee"] .doll-prop,.paper-doll[data-pose="sweet"] .doll-prop,.paper-doll[data-pose="food"] .doll-prop {animation:paper-lift 2.3s ease-in-out infinite}
+.paper-doll[data-pose="art"] .doll-person,.paper-doll[data-pose="book"] .doll-person,.paper-doll[data-pose="camera"] .doll-person {animation:paper-look 2.8s ease-in-out infinite}
+.paper-doll[data-pose="cycling"],.paper-doll[data-pose="scooter"],.paper-doll[data-pose="driving"] {animation:vehicle-rock 1.05s ease-in-out infinite alternate}
+@keyframes paper-step {from{translate:0 1.3%;rotate:-3deg}to{translate:0 -1.5%;rotate:3deg}}
+@keyframes paper-lift {0%,100%{translate:0 0}50%{translate:-2% -6%;rotate:-8deg}}
+@keyframes paper-look {0%,100%{rotate:-1deg}50%{rotate:4deg}}
+@keyframes vehicle-rock {to{translate:0 -2%}}
+
+.field-map .town-illustrations {position:absolute;inset:0;pointer-events:none}
+.town-house,.town-grove {position:absolute;width:clamp(55px,12%,150px)}
+.town-house img {display:block;width:100%;filter:saturate(.76)}
+.town-house img+img {position:absolute;top:-18%;left:0}
+.town-house-west {left:19%;top:29%}
+.town-house-east {left:72%;top:49%}
+.town-grove {width:clamp(55px,10%,110px);left:31%;top:63%}
+.navigation .town-illustrations {opacity:.6}
+.field-panel {background-image:var(--paper-art);background-blend-mode:soft-light;background-size:900px}
+.field-map .transition-cloud {background:#fbf5e4b0}
+.field-map .transition-cloud i {
+  inset:auto;
+  background:url("effects/fog/fog.png") center / 100% 100% no-repeat;
+  filter:brightness(0) invert(1) blur(7px);
+  mask-image:radial-gradient(ellipse,#000 8%,#000c 52%,transparent 73%);
+}
+.field-map .transition-cloud i:nth-child(1) {left:-23%;top:-22%;animation-duration:1.05s}
+.field-map .transition-cloud i:nth-child(2) {right:-22%;bottom:-24%;animation-duration:.78s}
+.field-map .transition-cloud i:nth-child(3) {left:0;top:10%;animation-duration:1.35s}
+.field-map.off-route .edge-mist::after {content:"";position:absolute;inset:0;background:url("effects/fog/fog.png") center / cover;filter:brightness(0) invert(1);mask-image:radial-gradient(ellipse,transparent 45%,#000 87%);opacity:.85}
+.place-marker {background:#fff3d6;border-color:#927d5d}
+.place-marker:has([href$="cupcake.svg"]) {background:#f4d8c6}
+.place-marker:has([href$="potted-plant.svg"]) {background:#dee8ca}
+.place-marker:has([href$="book-open.svg"]),.place-marker:has([href$="brush.svg"]) {background:#dbe6df}
+.arrival-dialog {padding-top:25px;background-color:#fdf1db;background-image:var(--paper-art);background-blend-mode:soft-light;border-radius:4px}
+.arrival-doll {float:right;width:80px;height:120px;margin:0 0 8px 15px}
+.arrival-doll svg {width:100%;height:100%;overflow:visible}
+.stop-ticket {display:inline-flex;align-items:center;gap:5px;color:#865847;background:#f2dfba;padding:3px 10px;border:1px dashed #b68f6e}
+.stop-ticket img {width:16px;height:16px}
+.visit-thumbnail {width:96px;height:72px;object-fit:cover;border:5px solid #fcf3db;border-bottom-width:11px;transform:rotate(-3deg);margin-top:5px}
+.footprints-art .visit-card {background-image:var(--paper-art);background-blend-mode:soft-light;box-shadow:none}
+.journal-board {background:#ded0ae var(--paper-art) center/680px}
+.journal-board::before {background:none}
+.journal-board .journal-head {z-index:2}
+.journal-butterfly {position:absolute;right:4%;top:41%;margin:0;width:clamp(65px,14vw,195px);transform:rotate(12deg);mix-blend-mode:multiply;pointer-events:none}
+.journal-butterfly img {display:block;width:100%}
+.journal-board .scrap-photo {box-shadow:3px 6px 10px #65503955}
+.journal-board .scrap-photo:nth-child(n+2) {margin-left:-13px}
+.journal-board .scrap-photo::before {background:#d1aa6b;opacity:.72}
+.journal-board .scrap-photo figcaption {font-family:"PMingLiU",serif}
+.journal-board .journal-story {background-color:#fff0d0;background-image:var(--paper-art);background-blend-mode:soft-light}
+.journal-specimen {z-index:0}
+.collection-grid {grid-template-columns:repeat(auto-fill,minmax(225px,290px));gap:26px;align-items:start}
+.collection-item {background:#f3e3c6 var(--paper-art) center / 430px;border:1px solid #9d7e5d;border-left:11px solid #a06e51;border-radius:4px 8px 8px 4px;padding:16px;box-shadow:4px 5px 0 #efe5cf,5px 6px 0 #ad9175}
+.collection-item:nth-child(2n) {border-left-color:#657a63}
+.collection-cover {position:relative;aspect-ratio:1.65;border:4px solid #faf0d7;overflow:hidden;background:#ebe3c9}
+.collection-cover>img {width:100%;height:100%;object-fit:cover;display:block}
+.collection-cover .collection-avatar {position:absolute;height:90%;width:26%;bottom:2%;right:2%;filter:drop-shadow(0 1px 2px #fff)}
+.collection-avatar svg {height:100%;width:100%}
+.collection-item h2 {font-size:1.2rem;line-height:1.4}
+@media(max-width:680px) {
+ .cover-pressed-rose {width:67px;bottom:40px;right:16px;opacity:.55}
+ .studio-art .avatar-stage #avatar-preview {height:252px}
+ .studio-art .wardrobe-item svg {height:82px}
+ .town-house-west {left:12%;top:36%}
+ .town-house-east {left:77%;top:51%}
+ .town-grove {left:24%;top:62%}
+ .journal-butterfly {right:4%;top:55%;opacity:.6}
+ .journal-board .scrap-photo:nth-child(n+2) {margin-left:0}
+}
+#recommend-title,.mist-label,.journal-imprint {display:flex;align-items:center;gap:6px}
+#recommend-title img,.mist-label img,.journal-imprint img {width:19px;height:19px;opacity:.75}
+.journal-story::after {content:"";display:block;width:30px;height:20px;margin:14px 0 0 auto;background:url("scrapbook/stamps/love-letter.svg") center / contain no-repeat;opacity:.5}
+.journal-board .blank {position:relative}
+.journal-board .blank .blank-photo-icon {position:absolute;width:24px;height:24px;right:7px;bottom:7px;opacity:.28}
+@media(prefers-reduced-motion:reduce) {
+ .paper-doll,.paper-doll .doll-person,.paper-doll .doll-prop {animation:none!important}
+}
+
+@media(max-width:680px) {
+ .studio-art .avatar-stage {position:relative}
+ .journal-art .page-title h1 {font-size:clamp(23px,6.4vw,36px);line-height:1.4}
+ .journal-art .page-title p {margin-block:5px 8px}
+ .journal-art .page-title .row {gap:5px}
+ .journal-art .page-title .btn {padding:7px 9px;font-size:.75rem;min-height:36px}
+ .journal-art .journal-avatar {width:64px}
+}

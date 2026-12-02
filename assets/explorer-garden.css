@@ -1,0 +1,11 @@
+.exploration .field-map::after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid #80916b55;box-shadow:inset 0 0 30px #7c8e6430;z-index:2}
+.trail-verge{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.trail-verge:before,.trail-verge:after{content:"";position:absolute;bottom:-2px;width:clamp(160px,23vw,305px);aspect-ratio:310/120;background:url("trail-grass.svg") bottom left/contain no-repeat}
+.trail-verge:before{left:0}.trail-verge:after{right:-20px;transform:scaleX(-1);width:clamp(130px,17vw,235px)}
+.exploration .explore-controls{border:1px solid #b6bd9d;border-radius:5px 16px 14px 8px;background:linear-gradient(112deg,#fffdf3,#f2f5e7);box-shadow:0 3px 0 #b4bc9c70,0 7px 18px #344d4020}
+.exploration .explore-controls:before{content:"";position:absolute;top:-6px;left:38%;width:46px;height:11px;background:repeating-linear-gradient(90deg,#b9c9a3aa 0 3px,#d4dfb9aa 3px 6px);transform:rotate(-4deg);pointer-events:none}
+.exploration .compass-panel{border-color:#b29b6d;border-radius:12px 5px 12px 8px;background:linear-gradient(115deg,#fff6d8,#f5dfac)}
+.exploration .compass-panel summary{color:#604c31;letter-spacing:.07em}
+.exploration .map-disclosure{z-index:3}
+@media(max-width:680px){.trail-verge:before{width:116px}.trail-verge:after{width:90px}}
+

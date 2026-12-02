@@ -1,0 +1,12 @@
+.departure{border:1px solid #abb995;border-radius:13px 5px 13px 5px;background:#f2f5e8}
+.departure summary{cursor:pointer;display:flex;align-items:center;gap:7px;padding:8px 10px;color:#38543f;font-weight:700}
+.departure summary img{width:24px;height:24px}.departure summary:after{content:'⌄';margin-left:auto}.departure[open] summary:after{transform:rotate(180deg)}
+.depart-body{padding:0 10px 10px}.depart-body label,.depart-body small{font-size:.75rem;color:#516445}
+.street-panel #depart-moods{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0 8px}
+.street-panel #depart-moods button{font-size:.76rem;padding:4px 8px;border-radius:20px}
+.street-panel #depart-moods [aria-pressed=true]{color:#fff;background:#49694e;border-color:#49694e}
+.depart-ticket{position:relative;background:#fffaf0;border-block:1px dashed #b6aa8a;margin:8px 0;padding:10px 7px}
+.depart-ticket h2{margin:0 0 4px;font-family:serif;font-size:1.15rem}.street-panel .depart-ticket p{line-height:1.55;font-size:.83rem}
+.depart-actions{display:flex;gap:6px;margin-bottom:6px}.depart-actions button{flex:1}.departure button:disabled{opacity:.48}
+@media(max-width:700px){.street-panel .departure{grid-column:1/-1}.street-panel:has(.departure[open]){max-height:51%}}
+

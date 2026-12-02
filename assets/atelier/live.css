@@ -1,0 +1,21 @@
+.atlas .viewport{overflow:hidden}.atlas #world{width:100%;height:100%;min-width:0;min-height:0;background:#f6edd7}.atlas .leaflet-tile-pane{filter:saturate(.68) contrast(.94)}.atlas .leaflet-overlay-pane{mix-blend-mode:multiply}.street-letter{text-align:center;font:600 11px/15px "Microsoft JhengHei",sans-serif;color:#695c46;white-space:nowrap;text-shadow:0 0 3px #fff9e8,1px 1px 1px white;pointer-events:none}
+.comic-place img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(1px 3px 2px #5b442c44)}.comic-place i{position:absolute;right:2px;top:0;color:#ffec8e;font-size:18px;text-shadow:0 1px 4px #735528}
+.real-walker svg{width:100%;height:100%;filter:drop-shadow(1px 3px 2px #58482d77)}.walk-seal{display:grid;place-items:center;width:25px;height:25px;border:2px double #688163;border-radius:50%;background:#fcf6dd;color:#4b6d48;font-weight:700}
+#pause-walk{color:#8c462b;border:1px solid #bda282;border-radius:14px;padding:2px 7px}.atlas .leaflet-control-attribution{font-size:9px}.atlas .slip,.atlas .controls,.atlas .zoom-bar,.atlas .map-dock,.atlas .journey-line,.atlas .dial,.atlas .atlas-heading{z-index:800}.world.leaflet-container{isolation:isolate}
+
+.shop-pin{text-align:center}.ink-shop-sign{position:relative;display:inline-block;max-width:105px;padding:2px 6px;font:600 12px/1.35 "Microsoft JhengHei",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff3cb;color:#604932;border:1px solid #aa8d62;border-radius:3px;box-shadow:1px 2px 0 #98826255}.shop-pin:after{content:"";position:absolute;left:50%;bottom:0;width:4px;height:5px;background:#957758}.atlas .leaflet-overlay-pane{mix-blend-mode:normal}
+
+.category-hit{display:grid;place-items:center}.category-hit:after{display:none}.category-sticker{display:grid;place-items:center;width:27px;height:27px;background:#fff9e9;border:1px solid #a58e68;border-radius:9px;box-shadow:0 1px 3px #68573c40}.category-sticker svg{width:21px;height:21px}.category-hit:hover .category-sticker,.category-hit:focus-visible .category-sticker{outline:2px solid #69815d}
+
+@media(max-width:680px){
+ .atlas-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+ .atlas .controls{left:8px;top:61px;transform:none;text-align:left;padding:3px;border-radius:12px}
+ .atlas .controls button,.atlas #picker div button{min-height:40px;min-width:44px;padding:4px 7px}
+ .atlas .dial{min-width:48px}.atlas .zoom-bar button,.atlas .map-dock a,.atlas .map-dock button,.atlas .slip button{min-height:44px;touch-action:manipulation}
+ .atlas .map-dock{left:8px;right:8px;bottom:max(6px,env(safe-area-inset-bottom));justify-content:space-around;padding:1px 5px}
+ .atlas .map-dock a,.atlas .map-dock button{display:inline-flex;align-items:center}
+ .atlas .journey-line{bottom:59px;pointer-events:none;max-width:90%}
+ .atlas .slip{bottom:62px;z-index:820;max-height:48dvh;overflow:auto;overscroll-behavior:contain}
+ .atlas .viewport:has(.slip:not([hidden])) .journey-line{visibility:hidden}
+ .atlas .close{min-width:44px}
+}

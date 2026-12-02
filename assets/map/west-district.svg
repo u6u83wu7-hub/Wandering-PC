@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" preserveAspectRatio="none">
+<defs>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".36" numOctaves="4" stitchTiles="stitch"/></filter>
+<pattern id="tiles" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(15)"><path d="M0 0h12M0 6h12" stroke="#c58f7a" stroke-width="1" opacity=".18"/></pattern>
+</defs>
+<rect width="1000" height="800" fill="#f8e6bc"/>
+<g stroke-width="3" stroke-linejoin="round">
+<path d="M13 31Q111 68 260 52L327 157Q222 215 68 212L16 152Z" fill="#efd7c0" stroke="#dfb899"/>
+<path d="M275 24Q399 38 463 12l57 126-167 44Z" fill="#f0caac" stroke="#dfb498"/>
+<path d="M488 20 793 39 841 163 670 174 595 117 540 136Z" fill="#edd4c6" stroke="#dcaf9d"/>
+<path d="M32 230Q133 254 304 185l56 42 11 118-123 90-210-49Z" fill="#f1cfb2" stroke="#deb49d"/>
+<path d="M370 196 515 154 569 290 479 350 384 330Z" fill="#b8cd91" stroke="#a4ba7a"/>
+<path d="m603 151 92 61 151-31 61 143-151 40-95-58-75 7Z" fill="#f0d3a9" stroke="#d9b187"/>
+<path d="M29 425 204 454 245 538 191 636 38 618Z" fill="#eed0b5" stroke="#dfb49a"/>
+<path d="m227 450 160-97 111 20 42 102-77 83-185 25Z" fill="#f7dec0" stroke="#dfba95"/>
+<path d="m522 360 112-51 118 73-51 137-122-31Z" fill="#c1d49b" stroke="#98ae72"/>
+<path d="m763 401 152-49 44 124-69 83-164-38Z" fill="#edc8ab" stroke="#d9aa90"/>
+<path d="M11 654q101-23 203 6l62 115-242 5Z" fill="#cfdaa9" stroke="#afbd89"/>
+<path d="m240 600 205-26 88 57-39 158-189-16Z" fill="#f0ceb0" stroke="#d8af92"/>
+<path d="m541 527 138 10 38 99-72 149-119-8 31-145-45-42Z" fill="#c3d4a0" stroke="#a3b77e"/>
+<path d="m707 569 165 21 34 177-225 9 54-141Z" fill="#eed0ba" stroke="#deb49d"/>
+</g>
+<g fill="url(#tiles)">
+<path d="M15 32 250 53 339 182 30 222ZM33 245l265-55 58 44-5 112-113 78-191-47ZM40 437l154 30 37 71-48 90-141-22ZM248 602l193-21 85 56-38 147-180-17ZM765 405l140-39 37 102-60 79-147-37Z"/>
+</g>
+<path d="M917-35Q800 59 867 166Q950 252 909 335Q856 439 930 502Q1005 593 940 690Q911 743 955 829" fill="none" stroke="#86b8c4" stroke-width="40"/>
+<path d="M917-35Q800 59 867 166Q950 252 909 335Q856 439 930 502Q1005 593 940 690Q911 743 955 829" fill="none" stroke="#abd4df" stroke-width="29"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><path id="roads" d="M-30 234Q139 253 293 190T551 127Q622 113 699 198L1045 137 M-30 406Q150 387 217 442Q246 459 493 364T753 373L1018 306 M-30 637Q120 618 216 655L257 593 481 563 566 503 713 540 910 574 1030 521 M257-20Q274 116 352 202l22 137-156 112 39 142 56 229 M458-39Q489 87 551 125L586 307 505 370l48 127-69 64 60 74-41 193 M716-31q9 115-16 230l65 175-49 151 23 109-70 187 M845-23l-53 76 32 156 69 128 28 147-39 78 40 251"/></defs><use href="#roads" stroke="#c7ab8f" stroke-width="21"/><use href="#roads" stroke="#fff9e9" stroke-width="16"/>
+<path d="m69 248 66 148m40-177 52 172m-154 45 88 190m534-391-86 49m202 108 42 138m-594 129 211-22m303-9 108 18m-100-421 7 82m-672-238 31 114m383 44 145-40m-489 203 32 76" stroke="#fff4df" stroke-width="9"/>
+<path d="M389 209q34 76 30 125m194 25q41 62 7 129m-18 60q42 78-19 204" stroke="#ecedbb" stroke-width="5" stroke-dasharray="4 8"/>
+</g>
+<g fill="#537050" font-family="Microsoft JhengHei,sans-serif" font-size="15" font-weight="700" paint-order="stroke" stroke="#fffae9" stroke-width="3">
+<text x="401" y="257" transform="rotate(72 401 257)">草悟道</text><text x="607" y="380">市民廣場</text><text x="558" y="646">美術園道</text><text x="300" y="555" transform="rotate(-11 300 555)">向上路</text><text x="124" y="405" transform="rotate(13 124 405)">公益路</text><text x="591" y="145" transform="rotate(28 591 145)">臺灣大道</text><text x="315" y="438">審計街一帶</text>
+</g>
+<rect width="1000" height="800" filter="url(#grain)" opacity=".07" style="mix-blend-mode:multiply"/>
+</svg>

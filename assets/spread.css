@@ -1,0 +1,27 @@
+.journal-art .keepsake{display:block;max-width:870px;border:0;padding:clamp(10px,2vw,24px);border-radius:6px 16px 12px 5px;background:repeating-linear-gradient(87deg,#546956 0 1px,#596e5d 1px 3px);box-shadow:2px 4px #cbbd9f,3px 6px #f1e6cf,4px 8px #c1af8c,5px 10px #f6ecd6,7px 13px #4b594c,5px 20px 36px #44382138}
+.album-leaf{position:relative;isolation:isolate;min-height:400px;padding:clamp(24px,6vw,65px);background:#fffaf0 url("scrapbook/paper/old-paper.jpg") center/cover;background-blend-mode:soft-light;color:#473e31}
+.album-leaf h2{font:600 clamp(28px,4vw,48px)/1.25 Georgia,serif;margin:12px 0 24px;overflow-wrap:anywhere}
+.album-leaf small{color:#74674e;letter-spacing:.12em}.album-leaf button{cursor:pointer;border:1px solid #b6a98b;background:#fffaed;color:#4b5949;border-radius:5px;padding:5px 9px}
+.collage-leaf header{width:fit-content;max-width:95%;background:#fff9e8;padding:9px 24px 4px 14px;transform:rotate(-1deg);box-shadow:1px 2px 3px #533d2625;border-bottom:2px solid #d6bc90}
+.collage-leaf:before,.collage-leaf:after{content:'';position:absolute;z-index:-1;pointer-events:none}
+.collage-leaf:before{inset:32% 7% 14% 3%;background:repeating-linear-gradient(0deg,#ebdfbb 0 19px,#c9bc96 20px);transform:rotate(-4deg);clip-path:polygon(0 2%,99% 0,100% 95%,95% 97%,90% 94%,82% 98%,72% 95%,65% 98%,56% 96%,44% 100%,28% 96%,15% 99%,0 95%)}
+.collage-leaf:after{inset:27% 4% 20% 39%;background:repeating-linear-gradient(90deg,#e9d3c4aa 0 14px,#c9a39288 15px 16px),repeating-linear-gradient(#fffcf2 0 14px,#cebcb2 15px 16px);transform:rotate(5deg)}
+.photo-pile{display:flex;flex-wrap:wrap;align-items:center;padding:18px 3% 28px;min-height:100px}
+.photo-pile figure{position:relative;width:48%;margin:3% -1% 0 0;background:#fffdfa;padding:8px 8px 5px;box-shadow:2px 5px 9px #4a362d42;transform:rotate(-6deg)}
+.photo-pile figure:nth-child(2n){margin-left:-2%;transform:rotate(5deg) translateY(8px);z-index:1}
+.photo-pile figure:nth-child(3n){transform:rotate(-2deg)}.photo-pile figure:focus-within,.photo-pile figure:hover{z-index:3}
+.photo-pile figure:before{content:'';position:absolute;width:40%;height:15px;top:-7px;left:22%;background:repeating-linear-gradient(110deg,#c0cba2cc 0 4px,#e1e3bdcc 4px 8px);transform:rotate(-7deg);pointer-events:none}
+.photo-pile button[data-photo]{padding:0;border:0;display:block;width:100%}.photo-pile img{width:100%;height:auto;max-height:320px;object-fit:contain;display:block}.photo-pile figcaption{font-size:.8rem;margin:4px 0}.photo-pile figcaption button{float:right;font-size:.68rem}
+.collage-leaf footer{position:relative;background:#fffaf0df;width:fit-content;padding:8px}.writing-leaf{background:repeating-linear-gradient(transparent 0 31px,#aba88344 32px),#fffbef}
+.entry{padding-bottom:12px}.entry p{white-space:pre-wrap;line-height:2;overflow-wrap:anywhere}.entry button{font-size:.8rem}.draft:not(:empty){padding:8px;border-left:3px solid #95a484;background:#f4efdf}
+.exploration .place-marker{overflow:visible!important}
+.clue-scenery{position:absolute;pointer-events:none;bottom:68%;left:50%;width:clamp(40px,5vw,66px);transform:translateX(-50%);filter:drop-shadow(1px 3px 1px #3e473d39)}
+.exploration .place-marker .clue-scenery img{position:static;display:block;width:100%;height:auto;max-width:none}
+.exploration .place-marker .clue-scenery img+img{position:absolute;left:0;top:-18%}
+.exploration .visited .clue-scenery{display:none}.exploration .en-route .clue-scenery{filter:drop-shadow(0 0 4px #ffda74)}
+.exploration .detour-line{stroke:#aa4f2f;stroke-width:4;stroke-dasharray:3 9;animation:trail-march 2s linear infinite}
+@keyframes trail-march{to{stroke-dashoffset:-24}}
+@media(prefers-reduced-motion:reduce){.exploration .detour-line{animation:none}}
+@media(max-width:600px){.album-leaf{padding:19px}.photo-pile{padding-inline:0}.photo-pile figure{width:50%;padding:4px}.clue-scenery{width:38px}}
+@media print{.print-spread{display:block}.print-spread .album-leaf{min-height:0;print-color-adjust:exact}.print-spread button[data-photo]{display:block!important}.print-spread .collage-leaf footer,.print-spread .draft{display:none}}
+

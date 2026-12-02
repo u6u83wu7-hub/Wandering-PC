@@ -1,0 +1,38 @@
+/* WickedInsignia, Clouds with Transparency (CC0). Original alpha channels preserved.
+   https://opengameart.org/content/clouds-with-transparency */
+.journey-fog {
+  position:fixed; inset:0; z-index:1500; overflow:hidden; pointer-events:none;
+  visibility:hidden; opacity:0; transition:opacity 1.4s ease-out, visibility 0s linear 1.5s;
+}
+.at-crossroads .journey-fog,.fog-crossing .journey-fog,.fog-arrival .journey-fog {
+  visibility:visible; opacity:1; transition-delay:0s;
+}
+.journey-fog i {
+  position:absolute; left:var(--x); top:var(--y); margin-left:calc(var(--size) / -2); margin-top:calc(var(--size) / var(--ratio) / -2); width:var(--size); aspect-ratio:var(--ratio,1.72);
+  background:var(--photo) center / contain no-repeat;
+  opacity:var(--density,.68); translate:var(--out-x,0) var(--out-y,0);
+  transition:translate 4.8s cubic-bezier(.22,.65,.3,1);
+}
+.at-crossroads .journey-fog i {translate:calc(var(--in-x) / 12) calc(var(--in-y) / 12)}
+.at-crossroads .journey-fog i:nth-child(even){transition-duration:6s}
+.journey-fog::before {
+  content:""; position:absolute; inset:0; background:#e8eef0; opacity:0; transition:opacity 1.2s ease-out;
+}
+.fog-crossing .journey-fog::before,.fog-arrival .journey-fog::before {opacity:1;transition:opacity .6s ease-in .97s}
+.fog-crossing .journey-fog i,.fog-arrival .journey-fog i {
+  translate:var(--in-x) var(--in-y); transition:translate 1.4s ease-in-out;
+}
+@media(prefers-reduced-motion:reduce){
+  .journey-fog,.journey-fog i,.journey-fog::before{transition:none!important}
+  .fog-arrival .journey-fog{opacity:0}
+}
+
+.journey-fog b {
+  position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:var(--ratio);
+  background:var(--photo) center / contain no-repeat;opacity:var(--alpha);
+  rotate:var(--angle);translate:var(--dx) var(--dy);
+  transition:translate 1.35s cubic-bezier(.38,.06,.48,1) var(--lag);
+}
+.fog-crossing .journey-fog b,.fog-arrival .journey-fog b {translate:0 0}
+.fog-arrival .journey-fog,.fog-arrival .journey-fog *,.fog-arrival .journey-fog::before {transition:none}
+@media(prefers-reduced-motion:reduce){.journey-fog b{transition:none}}

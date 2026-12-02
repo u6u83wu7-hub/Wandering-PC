@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 120">
+<defs>
+ <g id="grass" stroke="#506a44" stroke-width="1.2" stroke-linejoin="round">
+ <path fill="#90ad72" d="M0 0Q-21-16-28-42Q-12-34-2-10Q-9-41-5-59Q5-38 4-10Q14-38 27-45Q21-20 8-2Z"/>
+ <path fill="#c4cd83" d="M0 0Q-16-10-17-24Q-5-17 1-5Q5-22 13-27Q12-9 4 0Z"/></g>
+ <g id="bloom"><g fill="#fff8db" stroke="#a99565" stroke-width=".8">
+ <ellipse cy="-5" rx="3.5" ry="6"/><ellipse cy="-5" rx="3.5" ry="6" transform="rotate(72)"/><ellipse cy="-5" rx="3.5" ry="6" transform="rotate(144)"/><ellipse cy="-5" rx="3.5" ry="6" transform="rotate(216)"/><ellipse cy="-5" rx="3.5" ry="6" transform="rotate(288)"/></g><circle r="3.6" fill="#daab4b"/></g>
+</defs>
+<path fill="#c6cb9a" opacity=".48" d="M0 91Q40 79 77 92T152 95Q199 89 218 101T310 115L310 120H0Z"/>
+<g fill="none" stroke="#718455" stroke-width="2" stroke-linecap="round"><path d="M39 113Q53 76 43 43M49 111Q72 73 82 66M156 113Q166 90 160 69M205 117Q219 91 230 91"/></g>
+<g fill="#a2b786"><path d="M51 83q-21-1-23-18 19 3 23 18m9 9q1-18 17-20-1 13-17 20m102 8q-14-1-17-13 14 1 17 13"/></g>
+<use href="#grass" transform="translate(6 112) scale(1.4 1.2)"/><use href="#grass" transform="translate(78 118) rotate(12) scale(.85 .70)"/><use href="#grass" transform="translate(128 116) rotate(-9) scale(.52 .61)"/><use href="#grass" transform="translate(186 120) scale(.75 .59)"/><use href="#grass" transform="translate(271 118) scale(.44 .32)"/>
+<use href="#bloom" transform="translate(43 44) rotate(-16)"/><use href="#bloom" transform="translate(82 65) scale(.77)"/><use href="#bloom" transform="translate(160 69) scale(.73)"/><use href="#bloom" transform="translate(230 90) scale(.53)"/>
+</svg>

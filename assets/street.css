@@ -1,0 +1,68 @@
+.street-page{margin:0;height:100dvh;display:flex;flex-direction:column;background:#faf6ea;color:#364c3c}
+.street-page .site-head{flex:none;position:relative}
+.street-layout{display:grid;grid-template-columns:clamp(230px,22vw,310px) minmax(0,1fr);flex:1;min-height:0}
+.street-panel{overflow:auto;padding:18px;background:#fffaf0;display:flex;flex-direction:column;gap:9px}
+.street-panel h1{font-size:1.5rem;margin:0 0 5px}
+.street-panel button,.street-panel select,.leaflet-popup-content button{font:inherit;border:1px solid #c8b994;border-radius:8px;background:#fffdf6;color:#394c3d;padding:7px;cursor:pointer}
+.street-panel .street-primary{background:#45664d;color:white}
+.street-actions,#shops{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.street-panel p{margin:4px 0;font-size:.9rem}
+#shops{grid-template-columns:1fr;margin:6px 0}
+#street-map{min-height:0;position:relative;isolation:isolate;background:#e4e7db}
+@media(max-width:700px){.street-layout{grid-template-columns:1fr;grid-template-rows:minmax(240px,54%) minmax(0,1fr)}#street-map{grid-row:1}.street-panel{padding:12px}}
+
+
+.street-page .street-layout{width:100%;max-width:none;margin:0;padding:0;grid-template-columns:clamp(218px,18vw,260px) minmax(0,1fr)}
+.map-stage{position:relative;min-width:0;min-height:0}
+.map-stage #street-map{position:absolute;inset:0}
+.street-panel{border-right:1px solid #d6c9ae;gap:8px}
+.street-panel input{min-width:0;font:inherit;border:1px solid #c8b994;background:#fffdf6;border-radius:8px;padding:9px}
+.street-panel button:hover,.street-panel button:focus-visible{box-shadow:0 0 0 2px #a7b896}
+.street-panel [hidden],.map-stage [hidden]{display:none}
+.street-panel summary{font-weight:700;cursor:pointer}
+.explore-banner{position:absolute;top:15px;left:50%;transform:translateX(-50%) rotate(-2deg);pointer-events:none;white-space:nowrap;background:#fff3d7;color:#584327;border:1px solid #b49a70;border-radius:6px;box-shadow:0 3px 9px #563f272b;padding:6px 15px;display:flex;align-items:center;gap:5px;font-family:serif;font-weight:700}
+.explore-banner img{width:28px;height:28px}
+.street-exploring .leaflet-tile-pane{filter:sepia(.32) saturate(.82)}
+.street-exploring .street-panel{background:#faf1db}
+.discovery-sticker{display:grid;place-items:center;border-radius:50% 50% 45% 45%;background:#fff9e7;border:2px solid #b49a70;box-shadow:1px 3px 4px #694c3540}
+.discovery-sticker img{width:24px;height:24px}
+@media(max-width:700px){.street-page .street-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,68%) minmax(0,1fr)}.map-stage{grid-row:1}.street-panel{border-top:1px solid #d6c9ae}}
+
+.street-page .street-layout{position:relative;display:block;overflow:hidden}
+.street-layout .map-stage{position:absolute;inset:0}
+.street-panel{position:absolute;left:14px;top:14px;width:min(240px,38vw);max-height:calc(100% - 28px);box-sizing:border-box;z-index:2;border:1px solid #cbbf9c;border-radius:16px;background:#fffaf1f5;box-shadow:0 6px 26px #35493b25;padding:14px}
+.street-page .leaflet-top.leaflet-left{left:auto;right:10px}
+.ride-modes{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.ride-modes button{font-size:.7rem;padding:3px}.ride-modes svg{display:block;width:30px;height:26px;margin:auto}
+.ride-modes [aria-pressed=true]{background:#ddeacb;border-color:#6d8664}
+.route-traveler svg{width:100%;height:100%;filter:drop-shadow(0 2px 2px #3d453768)}
+.invitation{position:absolute;z-index:2;left:55%;bottom:8%;transform:translateX(-50%);width:min(390px,80%);box-sizing:border-box;padding:17px;display:flex;gap:12px;background:#fff8e8;border:1px solid #c4a77c;border-radius:14px;box-shadow:2px 8px 22px #57452d38}
+.invitation h2,.invitation p{margin:0 0 8px}.invitation img{width:40px}.invitation button{background:#fff9ec;border:1px solid #bba98f;border-radius:18px;padding:8px 12px;margin-right:6px;cursor:pointer}.invitation #accept{background:#435d49;color:white}
+.mist-fold{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.at-crossroads .mist-fold:before,.at-crossroads .mist-fold:after{content:'';position:absolute;inset:0;background:url(effects/fog/fog.png) center/cover;filter:brightness(2);opacity:.35;animation:street-fog .8s ease-out both}
+.at-crossroads .mist-fold:after{scale:-1 1;animation-delay:.15s}
+@keyframes street-fog{from{translate:-55% 15%;opacity:0}}
+@media(max-width:700px){.street-panel{left:6px;right:6px;bottom:5px;top:auto;width:auto;max-height:34%;border-radius:12px;padding:9px;display:grid;grid-template-columns:1fr 1fr;align-items:center}.street-panel h1,.street-panel #nav-status,.street-panel .ride-modes{grid-column:1/-1}.invitation{left:50%;bottom:37%}}
+@media(prefers-reduced-motion:reduce){.mist-fold:before,.mist-fold:after{animation:none!important}}
+
+@media(max-width:700px){
+ .street-panel{max-height:42%;overflow-y:auto;overscroll-behavior:contain;grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ .street-panel button,.street-panel select,.invitation button{min-height:44px;touch-action:manipulation}
+ .street-panel input,.street-panel select{font-size:16px;min-width:0}
+ .street-panel .street-actions{grid-column:1/-1}
+ .at-crossroads .street-panel{visibility:hidden}
+ .street-page .invitation{bottom:12px;max-height:50dvh;overflow:auto;width:calc(100% - 20px)}
+}
+
+#route-editor,#route-tools{display:contents}
+.mobile-route-tools{display:none}
+@media(max-width:700px){
+ .guiding .street-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;padding:8px 10px max(8px,env(safe-area-inset-bottom));max-height:34dvh;border-radius:15px}
+ .guiding #route-editor,.guiding #route-tools{display:none}
+ .guiding.tools-open #route-tools{display:contents}
+ .guiding .mobile-route-tools{display:flex;align-items:center;gap:4px}
+ .guiding .mobile-route-tools button{background:transparent;border:0;color:#37553c;font-size:.83rem;padding:4px 7px}
+ .guiding .street-panel #nav-status{grid-column:1;margin:0;font-weight:700;font-size:.9rem;line-height:1.4}
+ .guiding .street-panel .street-actions{grid-column:1/-1}
+ .guiding .mobile-route-tools [aria-expanded=true]{background:#e5ecd9;border-radius:8px}
+}

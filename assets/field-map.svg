@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" preserveAspectRatio="none">
+<defs>
+ <pattern id="blocks" width="100" height="90" patternUnits="userSpaceOnUse" patternTransform="rotate(-11)">
+  <rect width="100" height="90" fill="#e8e9df"/>
+  <g fill="#d9ddd0" stroke="#cdd2c6"><rect x="8" y="10" width="27" height="21" rx="3"/><rect x="42" y="9" width="43" height="26" rx="3"/><rect x="9" y="45" width="39" height="28" rx="3"/><rect x="57" y="45" width="28" height="29" rx="3"/></g>
+  <path d="M0 0H100M0 0V90" stroke="#fffdf5" stroke-width="9"/>
+  <path d="M0 39H93" stroke="#fffdf5" stroke-width="4"/>
+ </pattern>
+ <pattern id="trees" width="29" height="26" patternUnits="userSpaceOnUse"><path d="M13 20v-7m8 0c0 6-16 5-16 0 0-3 3-9 8-9s8 6 8 9Z" fill="#a6b795" stroke="#7e9679" stroke-width="1"/></pattern>
+ <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".61" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<rect width="1000" height="800" fill="url(#blocks)"/>
+<path d="M875-30C743 122 952 199 906 350S784 495 870 608s-28 207-28 230" fill="none" stroke="#c2d6d8" stroke-width="39"/>
+<path d="M875-30C743 122 952 199 906 350S784 495 870 608s-28 207-28 230" fill="none" stroke="#d5e4e4" stroke-width="25"/>
+<g fill="#ccd8bd" stroke="#b5c7a6" stroke-width="2"><path d="m444 152 84-16 40 197-96 15z"/><path d="m557 264 112-24 27 98-115 26z"/><path d="m445 540 146-35 27 103-150 28z"/><path d="m177 83 123-25 24 89-121 26z"/></g>
+<g fill="url(#trees)"><path d="m450 161 72-15 36 181-80 12z"/><path d="m569 270 93-21 22 83-93 23z"/><path d="m460 546 123-30 21 85-127 24z"/><path d="m188 91 104-22 20 71-102 25z"/></g>
+<g fill="none" stroke-linecap="round"><path d="M-40 506 1050 285M-30 315 1070 111M-30 713 1050 484M430-30 601 830M209-30 381 830M709-30 883 830" stroke="#c9cec0" stroke-width="20"/><path d="M-40 506 1050 285M-30 315 1070 111M-30 713 1050 484M430-30 601 830M209-30 381 830M709-30 883 830" stroke="#fffdf6" stroke-width="16"/><path d="M455 154 490 333Q508 433 563 512" stroke="#75967c" opacity=".43" stroke-width="3" stroke-dasharray="2 7"/></g>
+<g fill="#536555" font-size="16" font-family="sans-serif"><text x="472" y="248" transform="rotate(79 472 248)">草 悟 道</text><text x="588" y="310">市民廣場</text><text x="492" y="591">美術園道</text><text x="757" y="188">台中・西區</text><text x="237" y="114">綠園道</text></g>
+<rect width="1000" height="800" filter="url(#paper)" opacity=".09" style="mix-blend-mode:multiply"/>
+</svg>
