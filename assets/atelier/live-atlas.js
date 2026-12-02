@@ -181,7 +181,7 @@ function setupTravelMap({trip,places,placeById,origin,distance,persist,arrival,c
   if(!accepted){el('return-route').href='navigation.html';el('return-route').textContent='開始導航';}
   el('roll').hidden=!accepted;
   if(accepted && new URLSearchParams(location.search).has('lost')){
-    el('picker').hidden=false;
+    el('picker').hidden=true;
     const url=new URL(location.href);url.searchParams.delete('lost');history.replaceState(null,'',url);
   }
   el('roll').onclick=()=>{const hide=!el('picker').hidden;close();el('picker').hidden=hide;};
@@ -193,5 +193,7 @@ function setupTravelMap({trip,places,placeById,origin,distance,persist,arrival,c
   el('pack').onclick=openPassport;el('zoom-in').onclick=()=>map.zoomIn();el('zoom-out').onclick=()=>map.zoomOut();el('recenter').onclick=()=>camera.recenter();
   map.on('click',e=>{if(mode==='nearby'&&distance(pos,[e.latlng.lat,e.latlng.lng])>radius){say('這裡在霧外，可以擴大探索範圍。');return;}if(!walking)walk([e.latlng.lat,e.latlng.lng]);});
   map.on('moveend zoomend rotateend',()=>{if(!walking)drawPins();});window.addEventListener('traveler-look',()=>walker.setIcon(body()));
-  window.addEventListener('pagehide',()=>{if(walking)persist();});if(!tr.acceptedLostInvite||location.search.includes('free'))frameRange();controls();drawPins();refreshArea();
+  window.addEventListener('pagehide',()=>{if(walking)persist();});if(!tr.acceptedLostInvite||location.search.includes('free'))frameRange();controls();drawPins();refreshArea().finally(()=>{
+    openAdventurePanel(tr,candidates(),{minutes,interest:kinds[mood],along:mode==='along'},map,provider);
+  });
 }

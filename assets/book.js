@@ -29,6 +29,12 @@ function mountTravelBook({tr,placeById,persist,compress,routeArt,theme,escape:es
     pages.push(end?(version%2?'把手記合起來，最後看見的是':'回到這趟旅行的最後一格，我寫上')+name(end)+'。'+(detour?'如果只把起點和終點連起來，這些中途的名字都會消失。這次我想留下的，正是那段走出計畫以外的路。':'下次再經過這些街角，我可以從其中任何一站翻起，重新讀一遍這趟路。'):'這一趟沒有記下停靠點。我把空白留下，等下一次出發再寫。');
     return {title,pages,story:pages.join('\n\n'),version};
   }
+  if(Adventure.read().owned.pressed){
+    const toggle=document.createElement('button');toggle.textContent='野花標本框';
+    const apply=()=>{const on=tr.journal?.floral??(Adventure.read().worn['手記']==='pressed');document.body.toggleAttribute('data-floral',on);toggle.setAttribute('aria-pressed',String(on));};
+    toggle.onclick=()=>{if(tr.journal&&commit({floral:!document.body.hasAttribute('data-floral')}))apply();};
+    document.querySelector('.tools').append(toggle);apply();
+  }
   const original=tr.journal;
   let pages=original?.pages || (original?.story||introductory).split(/\n\s*\n/);
   let page=0;
@@ -110,6 +116,7 @@ function mountTravelBook({tr,placeById,persist,compress,routeArt,theme,escape:es
     setTimeout(()=>{
       const draft=compose((tr.journal?.version??-1)+1);
       if(commit({...draft,mode:'simulation',date:tr.date})){
+        Adventure.record(tr,'journal');
         pages=draft.pages;page=0;status.textContent='本地模擬 AI 已編好手記。點標題、內文或照片就能編輯。';
       }
       generate.disabled=false;draw();

@@ -66,7 +66,7 @@ function startTrip(destination,mode) {
 function initializeFreeWalk() {
   if(!new URLSearchParams(location.search).has('free')) return;
   const tr=currentTrip();
-  if(tr.state==='finished'||!tr.started) startTrip(tr.destination,tr.mode);
+  if(tr.state==='finished'||!tr.started) startTrip(null,tr.mode);
   const active=currentTrip();
   active.detoured=true;
   active.snoozed=true;
@@ -132,6 +132,7 @@ function arrival(p,refresh) {
     tr.visits.push(visit);
     if(!persist()) {tr.visits.pop();return;}
   }
+  Adventure.record(tr,'visit',p,visit);
   const d=document.createElement('dialog');
   d.className='arrival-dialog';
   d.innerHTML=`<div class="arrival-doll">${Avatar.svg(visit.avatar||tr.avatar,Illustration.kind(p))}</div><span class="mini mist-label"><img src="assets/scrapbook/tape/paperclip.svg" alt="">旅行足跡</span><h2>又收藏了一個小小的風景！</h2><p>${esc(p.name)}已收進足跡。</p>
@@ -176,7 +177,7 @@ function arrival(p,refresh) {
       if(demoPhoto) additions.push('assets/illustrations/streets/street-in-kyoto.jpg#demo');
       visit.photos=[...previous.photos,...additions].slice(-6);
       visit.note=d.querySelector('#arrival-note').value.trim();
-      if(persist()) d.close();
+      if(persist()){Adventure.record(tr,'photo',p,visit);d.close();}
       else Object.assign(visit,previous);
     }catch{
       alert('照片處理失敗，請換一張照片。');
@@ -230,7 +231,7 @@ function initFootprints() {
       const newPhotos=await Promise.all(images.map(compress));
       active.note=$('visit-note').value.trim();
       active.photos=[...active.photos,...newPhotos].slice(-6);
-      if(persist()){editor.close();draw();}else Object.assign(active,previous);
+      if(persist()){if(newPhotos.length)Adventure.record(tr,'photo',null,active);editor.close();draw();}else Object.assign(active,previous);
     } catch { alert('照片處理失敗。'); }
     finally {save.disabled=false;}
   };

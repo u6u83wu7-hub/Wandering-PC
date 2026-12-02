@@ -88,7 +88,7 @@ function setupStreetMap({trip,places,placeById,origin,distance,persist,startTrip
   }
   let crossing=false;
   window.addEventListener('pageshow',()=>{crossing=false;document.body.classList.remove('fog-crossing');el('accept').disabled=false;el('decline').disabled=false;});
-  el('lost-now').onclick=()=>el('accept').click();
+  el('lost-now').onclick=()=>{provider.paused=true;invite(true);};
   el('simulation').ontoggle=()=>{if(!el('simulation').open && action==='move')setAction('');};
   el('accept').onclick=()=>{
     if(crossing)return;
@@ -99,7 +99,7 @@ function setupStreetMap({trip,places,placeById,origin,distance,persist,startTrip
     const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1800;
     setTimeout(()=>location.assign('explore.html?lost=1'),delay);
   };
-  el('decline').onclick=()=>plan(true);
+  el('decline').onclick=()=>{provider.paused=false;plan(true);};
 
   el('start-pin').onclick=()=>{setAction('start');say('點一下地圖，選擇新的出發地。');};
   function changed(){

@@ -136,3 +136,10 @@
 | illustrations/buildings/wardrobe-room.svg | Wandering 專案製作 | 本專案原創 | 換裝室場景 |
 | avatar/hairstyles/v2-short-0.svg 至 v2-short-9.svg、avatar/outfits/v2-style-0.svg 至 v2-style-8.svg | Wandering 專案製作，與現有 MaelleMarylloup 素材對位 | 本專案新增圖層，底層圖檔依原作者授權 | 換裝室及全站角色快照 |
 | illustrations/streets/street-in-kyoto.jpg | Utagawa Hiroshige，[The Met](https://www.metmuseum.org/art/collection/search/54944) | 公有領域，不需署名 | 另用於錄影的示範照片選項，標為京都街景版畫 |
+
+## 探索任務與旅行商店
+
+手帳圖示取自 Bootstrap Icons v1.11.3 的 journal-bookmark，作者為 The Bootstrap Authors，採 MIT 授權。原始圖檔與授權全文保存在 assets/rewards。
+https://github.com/twbs/icons/blob/v1.11.3/icons/journal-bookmark.svg
+
+旅行商店新增的角色疊圖與裝飾以專案內 SVG 路徑、字形及 CSS 繪製。角色底圖沿用原專案素材與授權。

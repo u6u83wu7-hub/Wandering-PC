@@ -1,0 +1,29 @@
+.adventure-sheet,.quest-toast,#travel-shop{color:#473e32;font-family:inherit}
+.adventure-sheet{position:absolute;z-index:801;bottom:75px;left:12px;width:min(320px,calc(100% - 24px));border:1px solid #bcab83;border-radius:16px;background:#fff9ea;box-shadow:0 3px 13px #53462c28;overflow:hidden}
+.quest-handle,.quest-fold{width:100%;background:transparent;border:0;color:#445c47;font-family:inherit;font-size:15px;line-height:1.3;min-height:44px;cursor:pointer}
+.quest-handle{font-weight:700;touch-action:none;padding-left:32px;background:url(journal-bookmark.svg) 12px center/17px no-repeat}
+.adventure-sheet progress{width:100%;height:4px;display:block;accent-color:#738665}.adventure-sheet article{padding:12px 16px;border-bottom:1px dashed #d1c1a4}.adventure-sheet article span{float:right;color:#886225}.adventure-sheet small{display:block}
+#quest-list{overflow:auto;overscroll-behavior:contain;max-height:46dvh}.adventure-sheet[data-level="0"] :is(#quest-list,.quest-fold),.adventure-sheet:not([data-level]) :is(#quest-list,.quest-fold){display:none}
+.quest-toast{position:fixed;z-index:1200;top:18%;left:50%;transform:translateX(-50%);border:1px solid #bb9d65;background:#fff5cf;border-radius:16px;padding:10px 18px;text-align:center;pointer-events:none;animation:reward-in .3s ease-out}
+@keyframes reward-in{from{opacity:0;translate:0 5px}}@media(prefers-reduced-motion:reduce){.quest-toast{animation:none}}
+#travel-shop{margin:18px 0;background:#fff8e9;border:1px solid #bfa383;border-radius:12px;padding:14px 20px}#travel-shop summary{cursor:pointer;font-weight:700;color:#5d5140}.reward-shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;padding:16px 0;background:repeating-linear-gradient(0deg,transparent 0 183px,#c7ad89 184px 189px)}
+.reward-shelf article{display:grid;text-align:center;justify-items:center;gap:3px}.reward-shelf svg,.reward-shelf .sample{height:92px;width:100%}.reward-shelf button{min-height:36px;border:1px solid #ae9a7c;border-radius:15px;background:#fffaea;color:#4e624a}.reward-shelf button:disabled{color:#746e63}.sample{display:grid;place-items:center;font:48px Georgia}.forest{background:#dce8cd;color:#51724a}.sea{background:#dbe9ec;color:#527e8c}.pressed{background:#f6e7d9;color:#986776;border:5px double #be9780}
+html[data-map-theme=forest] :is(.atlas-heading,.controls,.street-panel){background-color:#edf3df;border-color:#8a9e7e}
+html[data-map-theme=forest] :is(.atlas-heading,.street-panel)::after{content:'❧';position:absolute;top:0;right:5px;color:#68815d;pointer-events:none}
+html[data-site-theme=sea] .site-head{background:repeating-linear-gradient(175deg,#eaf4f4 0 13px,#e0eff0 14px 16px);border-bottom:2px solid #82b1bc}
+html[data-site-theme=sea] .brand-mark{background:#d0e6e9;color:#426d79}
+.bindery[data-floral] .spread{outline:6px double #b78a77;outline-offset:-12px}.bindery[data-floral] .spread::after{content:'❀';position:absolute;right:3%;bottom:3%;color:#9c6867;font:32px Georgia;pointer-events:none}
+@media(max-width:700px){.adventure-sheet{bottom:0;left:0;width:100%;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom);display:flex;flex-direction:column}.adventure-sheet[data-level="1"]{height:40%}.adventure-sheet[data-level="2"]{height:80%}#quest-list{min-height:0;flex:1;max-height:none}.atlas .viewport:has(.adventure-sheet:not([hidden])) .map-dock{bottom:calc(52px + env(safe-area-inset-bottom))}.atlas .viewport:has(.adventure-sheet:is([data-level="1"],[data-level="2"])) .map-dock{visibility:hidden}.atlas .viewport:has(.adventure-sheet) #world{min-height:0}.viewport:has(.slip:not([hidden])) .adventure-sheet{visibility:hidden}}
+.sample.forest{background:#e0e9d7 url(forest.svg) center/auto 80% no-repeat;color:transparent}
+html[data-map-theme=forest] :is(.controls,.street-panel){background-color:#e0e9d7;color:#678264;background-image:url(forest.svg);background-position:right bottom;background-size:30px auto;background-repeat:no-repeat}
+.sample.sea{background:#e2eff0 url(sea.svg) center/auto 80% no-repeat;color:transparent}
+html[data-site-theme=sea] .site-head{background-color:#e2eff0;color:#6695a4;background-image:url(sea.svg);background-position:right bottom;background-size:30px auto;background-repeat:no-repeat}
+.sample.spring{background:#f8e7e3 url(spring.svg) center/auto 80% no-repeat;color:transparent}
+html[data-map-theme=spring] :is(.controls,.street-panel){background-color:#f8e7e3;color:#b47987;background-image:url(spring.svg);background-position:right bottom;background-size:30px auto;background-repeat:no-repeat}
+.sample.autumn{background:#f3e6cf url(autumn.svg) center/auto 80% no-repeat;color:transparent}
+html[data-map-theme=autumn] :is(.controls,.street-panel){background-color:#f3e6cf;color:#b47d43;background-image:url(autumn.svg);background-position:right bottom;background-size:30px auto;background-repeat:no-repeat}
+.sample.night{background:#394361 url(night.svg) center/auto 80% no-repeat;color:transparent}
+html[data-map-theme=night] :is(.controls,.street-panel){background-color:#394361;color:#f0d393;background-image:url(night.svg);background-position:right bottom;background-size:30px auto;background-repeat:no-repeat}
+.sample.pressed{background:#f7ebdd url(pressed.svg) center/auto 80% no-repeat;color:transparent}
+.bindery[data-floral] .spread .stamp{background-color:#f7ebdd;color:#ac7681;background-image:url(pressed.svg);background-position:right bottom;background-size:30px auto;background-repeat:no-repeat}
+html[data-map-theme=night] .controls button{color:#fff4da;background:#4d5474}html[data-map-theme=night] .leaflet-tile-pane{filter:brightness(.83) saturate(.85)}

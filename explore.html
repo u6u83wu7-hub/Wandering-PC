@@ -6,7 +6,7 @@
   <title>偏航日記 Wandering</title>
   
   
-<link rel="icon" type="image/svg+xml" href="assets/map/markers/flag.svg"><link rel="stylesheet" href="assets/atelier/ui.css"><link rel="stylesheet" href="assets/atelier/explore.css"><link rel="stylesheet" href="assets/leaflet.css"><link rel="stylesheet" href="assets/atelier/live.css"><link rel="stylesheet" href="assets/journey-fog.css"><style>.map-dock a#return-route{background:#345840;color:white;font-weight:700;padding:12px 18px;order:-1}</style><link rel="stylesheet" href="assets/map-camera.css"></head>
+<link rel="icon" type="image/svg+xml" href="assets/map/markers/flag.svg"><link rel="stylesheet" href="assets/atelier/ui.css"><link rel="stylesheet" href="assets/atelier/explore.css"><link rel="stylesheet" href="assets/leaflet.css"><link rel="stylesheet" href="assets/atelier/live.css"><link rel="stylesheet" href="assets/journey-fog.css"><style>.map-dock a#return-route{background:#345840;color:white;font-weight:700;padding:12px 18px;order:-1}</style><link rel="stylesheet" href="assets/map-camera.css"><link rel="stylesheet" href="assets/rewards/adventure.css"><script src="assets/rewards/adventure.js"></script><script src="assets/rewards/travel-goods.js"></script><script src="assets/rewards/mission-panel.js"></script></head>
 <body class="atlas"><script>if(new URLSearchParams(location.search).get("lost")==="1"){document.documentElement.classList.add("fog-arrival");document.addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove("fog-arrival"))),{once:true});}</script><div class="journey-fog" aria-hidden="true"></div><script src="assets/journey-clouds.js"></script>
 <header class="site-head">
   <a class="brand" href="index.html"><span class="brand-mark">↗</span>偏航日記 <small>WANDERING</small></a>
@@ -21,6 +21,6 @@
 <div class="journey-line" role="status" id="scene-status">點店面查看地點，點街道沿路移動。</div></main><dialog id="passport" class="passport-dialog" aria-labelledby="passport-title">
   <header><h2 id="passport-title">我的旅行背包</h2><form method="dialog"><button class="btn tiny" aria-label="關閉背包">關閉</button></form></header>
   <p class="mini">旅行護照</p><div id="passport-stamps"></div>
-  <details id="detour-tasks" hidden><summary>偏航任務</summary><div id="passport-quests"></div></details>
+  <details id="detour-tasks" hidden><summary>我的探索願望清單</summary><div id="passport-quests"></div></details>
   <a href="footprints.html">翻閱所有足跡</a>
 </dialog><script src="assets/avatar.js"></script><script src="assets/illustrations.js"></script><script src="assets/leaflet.js"></script><script src="assets/leaflet-rotate.js"></script><script src="assets/map-camera.js"></script><script src="assets/atelier/district.js"></script><script src="assets/atelier/walk-router.js"></script><script src="assets/atelier/world-streets.js"></script><script src="assets/atelier/ink-map.js"></script><script src="assets/local-shops.js"></script><script src="assets/atelier/range-fog.js"></script><script src="assets/atelier/live-atlas.js?v=finish-explore-1"></script><script src="assets/app.js"></script></body></html>

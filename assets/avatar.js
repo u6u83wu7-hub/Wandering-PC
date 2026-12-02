@@ -26,7 +26,7 @@ const Avatar=(()=>{const key='wandering_avatar_v2',defaults={name:'小旅人',ha
       ['R','G','B'].map((channel,i)=>'<feFunc'+channel+' type="linear" slope="'+(rgb[i]*.92+.06)+'"/>').join('')+
       '</feComponentTransfer></filter>';
   }
-  function svg(a=load(),pose='idle') {
+  function svg(a=load(),pose='idle',rewardPreview) {
     const uid='paper-doll-'+(++sequence);
     const hair=' filter="url(#'+uid+'-hair)"';
     const pants=' filter="url(#'+uid+'-pants)"';
@@ -54,7 +54,7 @@ const Avatar=(()=>{const key='wandering_avatar_v2',defaults={name:'小旅人',ha
       layers.map(part=>image('outfits',part,part.startsWith('bottom')&&a.outfit!==0?pants:clothes)).join('')+image('outfits','shoes/2',hair)+
       shirt+'<g'+(short||a.hair<=6?' transform="translate(0 -7) scale(1 1.09)"':'')+'>'+(short?newHair:image('hairstyles','hair/'+rear,hair)+image('hairstyles','bangs/'+fringe,hair))+'</g>'+outfitExtra+
       ([0,10].includes(Number(a.outfit))?accessory('straps'):'')+acc.filter(key=>Object.hasOwn(accessories,key)&&key!=='bag').map(accessory).join('')+
-      '</g>'+propLayer+'</svg>';
+      '</g>'+propLayer+(typeof TravelGoods==='undefined'?'':TravelGoods.layers(pose,rewardPreview))+'</svg>';
   }
   return {load,save,svg,names,outfits,accessories,defaults};
 })();
