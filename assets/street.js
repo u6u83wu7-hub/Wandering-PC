@@ -5,11 +5,15 @@ function setupStreetMap({trip,places,placeById,origin,distance,persist,startTrip
   if(!window.L){say('地圖載入失敗，請確認網路後重新整理。');return;}
   let pos=trip().state==='finished'?origin:trip().position||origin;
   let action='',watch=null,request=0,shopRequest=0,lastQuery,shops=[],routeLine,endPin;
-  const map=L.map('street-map').setView(pos,17);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-  const travelerIcon=()=>L.divIcon({className:'route-traveler',html:Avatar.svg(trip().avatar||Avatar.load(),el('transport').value||'walking'),iconSize:[55,76],iconAnchor:[27,70]});
+  const map=L.map('street-map',journeyMapOptions).setView(pos,17);
+  map.attributionControl.addAttribution('<a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>');
+  const travelerIcon=()=>L.divIcon({className:'route-traveler',html:Avatar.svg(trip().avatar||Avatar.load(),el('transport').value||'walking'),iconSize:[38,51],iconAnchor:[19,48]});
   const user=L.marker(pos,{icon:travelerIcon(),zIndexOffset:500}).addTo(map).bindTooltip('目前位置');
   window.addEventListener('traveler-look',()=>user.setIcon(travelerIcon()));
+  const provider=new MockLocationProvider(pos);
+  const restore=new URLSearchParams(location.search).has('resume');
+  const camera=new MapCameraController(map,provider,restore);
+  provider.addEventListener('fix',({detail:f})=>updatePosition([f.latitude,f.longitude],f.accuracy));
   const select=el('dest');
   const rides={walking:'walk',cycling:'bike',scooter:'scooter',driving:'car'};
   for(const opt of el('transport').options){
@@ -23,13 +27,17 @@ function setupStreetMap({trip,places,placeById,origin,distance,persist,startTrip
     if(!Array.from(select.options).some(o=>o.value===p.id))select.add(new Option(p.name,p.id));
   }
   places.filter(p=>!p.fictional).forEach(option);
-  const saved=placeById(trip().destination);
+  const resumeTrip=restore && trip().started && trip().state==='active';
+  select.add(new Option('請選擇目的地',''),0);
+  const saved=resumeTrip && placeById(trip().destination);
   if(saved)option(saved);
-  select.value=saved?.id||'green';
+  select.value=saved?.id||'';
   el('transport').value=trip().mode;
-  let path=trip().state==='active' && trip().streetPath || [];
+  let path=saved && trip().streetPath || [];
   function guidance(on){
     document.body.classList.toggle('guiding',on);
+    el('next-step').hidden=!on;
+    if(!on)provider.stop();
     document.body.classList.remove('tools-open');
     el('toggle-tools').setAttribute('aria-expanded','false');
   }
@@ -46,6 +54,9 @@ function setupStreetMap({trip,places,placeById,origin,distance,persist,startTrip
     if(routeLine)map.removeLayer(routeLine);
     if(endPin)map.removeLayer(endPin);
     const end=placeById(select.value);
+    el('go').disabled=!end;
+    user.setIcon(travelerIcon());
+    if(!end)return;
     endPin=L.circleMarker([end.lat,end.lng],{color:'#aa542c',radius:7}).addTo(map).bindTooltip(document.createTextNode(end.name));
     if(path.length)routeLine=L.polyline(path,{color:'#35694d',weight:5}).addTo(map);
     user.setIcon(travelerIcon());
@@ -62,10 +73,12 @@ function setupStreetMap({trip,places,placeById,origin,distance,persist,startTrip
   }
   let crossing=false;
   window.addEventListener('pageshow',()=>{crossing=false;document.body.classList.remove('fog-crossing');el('accept').disabled=false;el('decline').disabled=false;});
+  el('lost-now').onclick=()=>el('accept').click();
+  el('simulation').ontoggle=()=>{if(!el('simulation').open && action==='move')setAction('');};
   el('accept').onclick=()=>{
     if(crossing)return;
     Object.assign(trip(),{detoured:true,snoozed:true,acceptedLostInvite:true});if(!persist())return;
-    stopGps();crossing=true;
+    stopGps();provider.stop();crossing=true;
     el('accept').disabled=true;el('decline').disabled=true;
     document.body.classList.add('fog-crossing');
     const delay=matchMedia('(prefers-reduced-motion: reduce)').matches?0:1800;
@@ -77,8 +90,8 @@ function setupStreetMap({trip,places,placeById,origin,distance,persist,startTrip
   function changed(){
     invite(false);trip().snoozed=false;
     request++; setAction('');path=[];showRoute();
-    if(trip().state==='active'){Object.assign(trip(),{streetPath:[],destination:select.value,mode:el('transport').value});persist();}
-    say('已選擇「'+placeById(select.value).name+'」，可規劃路線。');
+    
+    say(select.value?'已選擇「'+placeById(select.value).name+'」，可規劃路線。':'請選擇目的地。');
   }
   select.onchange=el('transport').onchange=changed;
   el('lookup').oninput=()=>{
@@ -109,21 +122,37 @@ function setupStreetMap({trip,places,placeById,origin,distance,persist,startTrip
     return {streetPath:line,streetDistance:length,streetDuration:duration??Math.round(length/1.25)};
   }
   async function plan(afterClick){
+    if(!placeById(select.value))return;
     const seq=++request,start=pos.slice(),end=placeById(select.value),mode=el('transport').value;
     if(afterClick)el('decline').disabled=true;
     say(afterClick?'正在從新位置更新路線…':'正在規劃路線…');
     try{
       const result=await routeFrom(start,end,mode);if(seq!==request||crossing)return;
-      if(!afterClick){startTrip(end.id,mode);invite(false);trip().snoozed=false;if(watch===null)setAction('move');}
+      provider.stop();
+      if(!afterClick){startTrip(end.id,mode);invite(false);trip().snoozed=false;setAction('');trip().acceptedLostInvite=false;}
       if(afterClick){invite(false);trip().snoozed=false;}
       path=result.streetPath;guidance(true);
       Object.assign(trip(),result,{position:pos,demoRoute:false});persist();showRoute();
-      followStreetCamera(map,pos,path.find(p=>distance(pos,p)>60)||path.at(-1));
+      guide(path);if(!restore)camera.follow();
       say('前往'+end.name+' · 剩餘 '+(result.streetDistance/1000).toFixed(2)+' 公里');
     }catch{if(seq===request)say('目前位置無法連到目的地。請點相鄰道路或重新規劃。');}
     finally{if(afterClick&&!crossing)el('decline').disabled=false;}
   }
   el('go').onclick=()=>plan(false);
+  function guide(rest){
+    const a=map.project(pos);
+
+    const next=rest.findIndex(p=>distance(pos,p)>8);
+    let instruction='沿路線前進';
+    if(next>=0 && next+1<rest.length){
+      const corner=map.project(rest[next]),after=map.project(rest[next+1]);
+      const angle=Math.atan2(corner.x-a.x,a.y-corner.y)-Math.atan2(after.x-corner.x,corner.y-after.y);
+      const turn=Math.atan2(Math.sin(angle),Math.cos(angle));
+      if(Math.abs(turn)>.55)instruction='約 '+Math.round(distance(pos,rest[next]))+' 公尺後'+(turn>0?'左轉':'右轉');
+    }else if(next>=0)instruction='前往前方目的地';
+    el('next-step').textContent=instruction;
+
+  }
   function updatePosition(next,accuracy=0,final=true){
     pos=next;user.setLatLng(pos);
     if(trip().state==='active'){
@@ -131,7 +160,7 @@ function setupStreetMap({trip,places,placeById,origin,distance,persist,startTrip
       if(trip().started && (!trip().track?.length||distance(pos,trip().track.at(-1))>=8))trip().track=[...(trip().track||[]),pos].slice(-2000);
       if(final||performance.now()-lastWrite>650){lastWrite=performance.now();persist();}
     }
-    if(!path.length){followStreetCamera(map,pos,pos);return;}
+    if(!path.length){return;}
     if(path.length){
       const end=placeById(select.value);
       const match=locateOnRoute(map,pos,path,distance,lastIndex);if(!match)return;
@@ -141,15 +170,14 @@ function setupStreetMap({trip,places,placeById,origin,distance,persist,startTrip
       const threshold={walking:60,cycling:85,scooter:120,driving:150}[trip().mode]||60;
       if(gap<=30)trip().snoozed=false;
       if(gap>Math.max(threshold,accuracy+25) && !trip().snoozed){
-        map.fitBounds([pos,q],{padding:[52,72],maxZoom:map.getZoom(),animate:false});
+        provider.paused=true;
         invite(true);say('已偏離原路線，想繼續導航，還是看看附近？');
         return;
       }
       lastIndex=index;
       const rest=[q,...path.slice(index)],remaining=rest.slice(1).reduce((n,p,i)=>n+distance(rest[i],p),0);
       routeLine?.setLatLngs(rest);
-      const look=rest.find(p=>distance(pos,p)>65)||rest.at(-1);
-      followStreetCamera(map,pos,look);
+      guide(rest);
       if(distance(pos,path.at(-1))<=25 && accuracy<=35){
         invite(false);say('已抵達'+end.name+'。可記錄這一站，或完成旅行。');
         if(!trip().visits.some(v=>v.placeId===end.id))arrival(end,()=>{});
@@ -163,33 +191,24 @@ function setupStreetMap({trip,places,placeById,origin,distance,persist,startTrip
   el('gps').onclick=()=>{
     if(watch!==null){stopGps();return;}
     if(!navigator.geolocation){say('此瀏覽器無法定位，可點選模擬移動。');return;}
-    setAction('');el('gps').textContent='停止跟隨';say('正在取得目前位置…');
-    watch=navigator.geolocation.watchPosition(p=>updatePosition([p.coords.latitude,p.coords.longitude],p.coords.accuracy),()=>{stopGps();say('無法取得定位，請確認瀏覽器權限，或使用模擬移動。');},{enableHighAccuracy:true,timeout:20000});
+    provider.stop();setAction('');el('gps').textContent='停止跟隨';say('正在取得目前位置…');
+    watch=navigator.geolocation.watchPosition(p=>{const next=[p.coords.latitude,p.coords.longitude],moved=distance(pos,next)>Math.max(3,p.coords.accuracy/2);provider.fix(next,p.coords.heading??(moved?travelHeading(pos,next):null),p.coords.speed??Number(moved),p.coords.accuracy);},()=>{stopGps();say('無法取得定位，請確認瀏覽器權限，或使用模擬移動。');},{enableHighAccuracy:true,timeout:20000});
   };
   el('simulate').onclick=()=>{
     stopGps();setAction(action==='move'?'':'move');
     say(action==='move'?'點一下想去的位置，旅人才會移動。':'已停止點選移動。');
   };
 
-  let motion=0;
+  
   function follow(lat,lng){
     if(action!=='move'||!el('invitation').hidden||document.querySelector('dialog[open]'))return;
-    const id=++motion,revision=++request,start=pos.slice(),end=[lat,lng],begin=performance.now();
-    const duration=matchMedia('(prefers-reduced-motion:reduce)').matches?0:320;
-    function tick(now){
-      if(id!==motion||revision!==request||action!=='move'){if(id===motion)user.setLatLng(pos);return;}
-      const t=duration?Math.min(1,(now-begin)/duration):1,e=t*(2-t);
-      const at=[start[0]+(lat-start[0])*e,start[1]+(lng-start[1])*e];
-      user.setLatLng(at);followStreetCamera(map,at,end);
-      if(t<1){requestAnimationFrame(tick);return;}
-      updatePosition(end);
+    const line=footRouter.local(pos,[lat,lng]);
+    if(line?.length>1)provider.play(line);else say('附近沒有連通的步行道路。');
 
-    }
-    requestAnimationFrame(tick);
   }
   map.on('click',({latlng:{lat,lng}})=>{
     if(action==='start'){
-      stopGps();pos=[lat,lng];user.setLatLng(pos);changed();
+      stopGps();provider.stop();provider.position=[lat,lng];camera.arrow.setLatLng(provider.position);camera.accuracy.setLatLng(provider.position);pos=[lat,lng];user.setLatLng(pos);changed();
       if(trip().state==='active'){trip().position=pos;persist();}
       say('已設定出發地。');return;
     }
@@ -198,8 +217,26 @@ function setupStreetMap({trip,places,placeById,origin,distance,persist,startTrip
     const p={id:'pin-'+lat.toFixed(5)+'-'+lng.toFixed(5),name:'自選地點 '+lat.toFixed(4)+', '+lng.toFixed(4),lat,lng,kind:'art'};
     remember(p);option(p);select.value=p.id;changed();
   });
+  function playRoute(){
+    if(path.length<2)return;
+    stopGps();
+    const match=locateOnRoute(map,pos,path,distance,lastIndex);
+    const connector=footRouter.local(pos,match.q);
+    if(match.gap>15&&!connector?.length)return;
+    provider.play([pos,...(connector||[]),match.q,...path.slice(match.index)]);
+  }
+  el('play-route').onclick=playRoute;
+  el('pause-route').onclick=()=>provider.paused=!provider.paused;
+  cameraLab(camera,playRoute,()=>{
+    if(path.length<2)return;
+    const target=walkingDistrict.points.find(p=>distance(pos,p)>120 && distance(pos,p)<280 && locateOnRoute(map,p,path,distance,null).gap>100);
+    const branch=target&&footRouter.local(pos,target);
+    if(branch)provider.play(branch);
+  });
   el('finish').onclick=()=>{if(trip().state==='active')confirmFinishTrip();else location.href='journal.html';};
-  if(path.length&&trip().started&&trip().state==='active'){setAction('move');guidance(true);}
-  if(new URLSearchParams(location.search).has('resume') && trip().started){el('go').click();return;}
-  showRoute();say(path.length?'前往'+placeById(select.value).name+' · 已恢復導航':'選擇目的地，或直接在地圖上指定位置。');
+  if(path.length&&trip().started&&trip().state==='active'){guidance(true);}
+  if(saved && resumeTrip){el('go').click();return;}
+  showRoute();
+  if(path.length)updatePosition(pos);
+  else say('選擇目的地，或直接在地圖上指定位置。');
 }

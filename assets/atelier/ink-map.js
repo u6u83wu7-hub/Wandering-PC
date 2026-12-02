@@ -1,5 +1,13 @@
 // A continuous illustrated base map. Geometry is projected once; tiles share all drawing coordinates.
 function addInkMap(map,data){
+  // Keep a georeferenced overview underneath the rotating detail grid.
+  const overview=map.createPane('street-overview',map.getPane('tilePane'));
+  overview.style.zIndex='0';overview.style.pointerEvents='none';
+  for(const key of ['14-13681-7056', '14-13681-7057', '14-13681-7058', '14-13681-7059', '14-13681-7060', '14-13682-7056', '14-13682-7057', '14-13682-7058', '14-13682-7059', '14-13682-7060', '14-13683-7056', '14-13683-7057', '14-13683-7058', '14-13683-7059', '14-13683-7060', '14-13684-7056', '14-13684-7057', '14-13684-7058', '14-13684-7059', '14-13684-7060']){
+    const [z,x,y]=key.split('-').map(Number);
+    const bounds=L.latLngBounds(map.unproject([x*256,y*256],z),map.unproject([(x+1)*256,(y+1)*256],z));
+    L.imageOverlay('assets/atelier/overview/'+key+'.webp',bounds,{pane:'street-overview',interactive:false}).addTo(map);
+  }
   const referenceZoom=18;
   const project=ll=>map.project(ll,referenceZoom);
   const make=(kind,coords,label,index)=>{
@@ -76,7 +84,33 @@ function addInkMap(map,data){
     }
     return tile;
   }
-  const Ink=L.GridLayer.extend({createTile:layerTile});return new Ink({zIndex:3,updateWhenIdle:true,keepBuffer:2}).addTo(map);
+  // Blend the detailed survey into the continuous vector streets in geographic space.
+  function createTile(coords,done){
+    const detail=layerTile(coords),tile=document.createElement('canvas');
+    tile.width=tile.height=detail.width;
+    const ctx=tile.getContext('2d');
+    ctx.drawImage(detail,0,0);
+    const scale=2**(coords.z-referenceZoom);
+    const mask=document.createElement('canvas');mask.width=mask.height=32;
+    const brush=mask.getContext('2d'),pixels=brush.createImageData(32,32);
+    let opaque=true,empty=true;
+    for(let y=0;y<32;y++)for(let x=0;x<32;x++){
+      const px=(coords.x*256+(x+.5)*8)/scale,py=(coords.y*256+(y+.5)*8)/scale;
+      let depth=0;
+      for(const b of coverage)depth=Math.max(depth,Math.min(px-b.min.x,b.max.x-px,py-b.min.y,b.max.y-py));
+      const alpha=Math.min(1,depth/285);opaque=opaque&&alpha===1;empty=empty&&alpha===0;
+      pixels.data[4*(y*32+x)+3]=Math.round(255*alpha*alpha*(3-2*alpha));
+    }
+    if(opaque){requestAnimationFrame(()=>done(null,tile));return tile;}
+    brush.putImageData(pixels,0,0);
+    const overlay=detail.getContext('2d');overlay.setTransform(1,0,0,1,0,0);
+    overlay.globalCompositeOperation='destination-in';overlay.drawImage(mask,0,0,detail.width,detail.height);
+    drawWorldStreetTile(tile,coords).then(()=>{
+      if(!empty)ctx.drawImage(detail,0,0);
+    }).catch(()=>{ctx.clearRect(0,0,tile.width,tile.height);ctx.drawImage(detail,0,0);}).finally(()=>done(null,tile));
+    return tile;
+  }
+  const Ink=L.GridLayer.extend({createTile});return new Ink({maxZoom:19,minZoom:2,attribution:null,zIndex:3,updateWhenIdle:true,keepBuffer:2}).addTo(map);
 }
 function locateOnRoute(map,position,path,distance,previous){
   const p=map.project(position,18);let best=null;

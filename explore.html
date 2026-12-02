@@ -3,27 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>城市探索 · 偏航日記</title>
+  <title>偏航日記 Wandering</title>
   
   
-<link rel="icon" type="image/svg+xml" href="assets/map/markers/flag.svg"><link rel="stylesheet" href="assets/atelier/ui.css"><link rel="stylesheet" href="assets/atelier/explore.css"><link rel="stylesheet" href="assets/leaflet.css"><link rel="stylesheet" href="assets/atelier/live.css"><link rel="stylesheet" href="assets/journey-fog.css"></head>
+<link rel="icon" type="image/svg+xml" href="assets/map/markers/flag.svg"><link rel="stylesheet" href="assets/atelier/ui.css"><link rel="stylesheet" href="assets/atelier/explore.css"><link rel="stylesheet" href="assets/leaflet.css"><link rel="stylesheet" href="assets/atelier/live.css"><link rel="stylesheet" href="assets/journey-fog.css"><style>.map-dock a#return-route{background:#345840;color:white;font-weight:700;padding:12px 18px;order:-1}</style><link rel="stylesheet" href="assets/map-camera.css"></head>
 <body class="atlas"><script>if(new URLSearchParams(location.search).get("lost")==="1"){document.documentElement.classList.add("fog-arrival");document.addEventListener("DOMContentLoaded",()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove("fog-arrival"))),{once:true});}</script><div class="journey-fog" aria-hidden="true"></div><script src="assets/journey-clouds.js"></script>
 <header class="site-head">
   <a class="brand" href="index.html"><span class="brand-mark">↗</span>偏航日記 <small>WANDERING</small></a>
-  <nav class="nav-links" aria-label="旅程">
-    <a class="" href="navigation.html">導航</a>
-    <a href="footprints.html">足跡</a><a href="memories.html">收藏</a>
-  </nav>
+  <nav class="nav-links" aria-label="旅程"><a href="navigation.html">導航</a><a href="footprints.html">足跡</a><a href="memories.html">收藏</a></nav>
   <a class="avatar-link" href="avatar.html" aria-label="我的旅人"><span id="header-avatar"></span><small>我的旅人</small></a>
 </header><main class="viewport"><div class="world" id="world" aria-label="目前位置的街道地圖"></div><div class="atlas-heading"><small>WANDERING FIELD ATLAS</small><h1>街角探索</h1><span>點選街道 · 模擬步行</span></div>
 <div class="controls"><div id="modes"></div><div id="ranges"></div></div>
 <button class="dial" id="roll" hidden><span aria-hidden="true">✥</span>AI 幫你選</button>
 <section id="picker" class="slip" hidden><button class="close" aria-label="關閉">×</button><h2>走偏了，想去哪裡看看？</h2><div id="interests"></div><div id="time"></div><button class="primary" id="suggest">幫我推薦一站</button></section>
 <section id="selected-place" class="slip" hidden></section>
-<div class="zoom-bar"><button id="zoom-in" aria-label="放大">＋</button><button id="zoom-out" aria-label="縮小">−</button><button id="recenter" aria-label="回到旅人">◎</button></div><div class="map-dock"><a href="navigation.html?resume=1">↶ 接回導航</a><button id="pause-walk" hidden>停在這裡</button><button id="pack">旅行護照</button><a href="footprints.html">旅行背包</a></div>
+<div class="zoom-bar"><button id="zoom-in" aria-label="放大">＋</button><button id="zoom-out" aria-label="縮小">−</button><button id="recenter" aria-label="回到旅人">◎</button></div><div class="map-dock"><a id="return-route" href="navigation.html?resume=1">↶ 回到原路線</a><button id="pause-walk" hidden>停在這裡</button><button id="pack">旅行護照</button><a href="footprints.html">旅行背包</a></div>
 <div class="journey-line" role="status" id="scene-status">點店面查看地點，點街道沿路移動。</div></main><dialog id="passport" class="passport-dialog" aria-labelledby="passport-title">
   <header><h2 id="passport-title">我的旅行背包</h2><form method="dialog"><button class="btn tiny" aria-label="關閉背包">關閉</button></form></header>
   <p class="mini">旅行護照</p><div id="passport-stamps"></div>
-  <details><summary>城市小任務</summary><div id="passport-quests"></div></details>
+  <details id="detour-tasks" hidden><summary>偏航任務</summary><div id="passport-quests"></div></details>
   <a href="footprints.html">翻閱所有足跡</a>
-</dialog><script src="assets/avatar.js"></script><script src="assets/illustrations.js"></script><script src="assets/leaflet.js"></script><script src="assets/atelier/district.js"></script><script src="assets/atelier/walk-router.js"></script><script src="assets/atelier/ink-map.js"></script><script src="assets/atelier/live-atlas.js"></script><script src="assets/app.js"></script></body></html>
+</dialog><script src="assets/avatar.js"></script><script src="assets/illustrations.js"></script><script src="assets/leaflet.js"></script><script src="assets/leaflet-rotate.js"></script><script src="assets/map-camera.js"></script><script src="assets/atelier/district.js"></script><script src="assets/atelier/walk-router.js"></script><script src="assets/atelier/world-streets.js"></script><script src="assets/atelier/ink-map.js"></script><script src="assets/local-shops.js"></script><script src="assets/atelier/range-fog.js"></script><script src="assets/atelier/live-atlas.js"></script><script src="assets/app.js"></script></body></html>

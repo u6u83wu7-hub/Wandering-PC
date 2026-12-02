@@ -28,7 +28,7 @@ const ORIGIN=[24.1790,120.6465];
 const KEY='wandering_real_multipage_v2';
 const localDemo=['localhost','127.0.0.1','[::1]'].includes(location.hostname)||location.protocol==='file:';
 const today=()=>new Date().toLocaleDateString('zh-TW');
-function makeTrip(){return {id:'trip-'+Date.now(),name:'今天的偏航小旅行',date:today(),startedAt:new Date().toISOString(),state:'active',destination:'green',mode:'walking',visits:[],journal:null,avatar:Avatar.load()}}
+function makeTrip(){return {id:'trip-'+Date.now(),name:'今天的偏航小旅行',date:today(),startedAt:new Date().toISOString(),state:'active',destination:null,mode:'walking',visits:[],journal:null,avatar:Avatar.load()}}
 let store;
 try{
   const oldKey='wandering_real_multipage_v1';

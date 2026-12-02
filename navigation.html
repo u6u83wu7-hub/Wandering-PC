@@ -3,17 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>地圖導航 · 偏航日記</title>
+  <title>偏航日記 Wandering</title>
   <link rel="stylesheet" href="assets/style.css">
   <link rel="stylesheet" href="assets/wandering.css">
-<link rel="stylesheet" href="assets/art-direction.css"><link rel="icon" type="image/svg+xml" href="assets/map/markers/flag.svg"><link rel="stylesheet" href="assets/v2.css"><link rel="stylesheet" href="assets/leaflet.css"><link rel="stylesheet" href="assets/street.css"><link rel="stylesheet" href="assets/handbook.css"><link rel="stylesheet" href="assets/journey-fog.css"></head>
+<link rel="stylesheet" href="assets/art-direction.css"><link rel="icon" type="image/svg+xml" href="assets/map/markers/flag.svg"><link rel="stylesheet" href="assets/v2.css"><link rel="stylesheet" href="assets/leaflet.css"><link rel="stylesheet" href="assets/street.css"><link rel="stylesheet" href="assets/handbook.css"><link rel="stylesheet" href="assets/journey-fog.css"><style>.street-page #route-tools,.guiding #route-editor{display:none}.guiding.tools-open #route-tools{display:contents}.guiding .mobile-route-tools{display:flex;gap:8px}.guiding #lost-now{background:#355a42;color:white;font-weight:700;padding:10px 15px}.street-panel details{grid-column:1/-1}.street-panel summary{cursor:pointer;padding:10px}.street-page #next-step{grid-column:1/-1}</style><link rel="stylesheet" href="assets/map-camera.css"></head>
 <body class="street-page"><div class="journey-fog" aria-hidden="true"></div><script src="assets/journey-clouds.js"></script>
 <header class="site-head">
   <a class="brand" href="index.html"><span class="brand-mark">↗</span>偏航日記 <small>WANDERING</small></a>
-  <nav class="nav-links" aria-label="旅程">
-    <a class="current" href="navigation.html">導航</a>
-    <a href="footprints.html">足跡</a><a href="memories.html">收藏</a>
-  </nav>
+  <nav class="nav-links" aria-label="旅程"><a class="current" aria-current="page" href="navigation.html">導航</a><a href="footprints.html">足跡</a><a href="memories.html">收藏</a></nav>
   <a class="avatar-link" href="avatar.html" aria-label="我的旅人"><span id="header-avatar"></span><small>我的旅人</small></a>
 </header>
 <main class="street-layout">
@@ -24,11 +21,11 @@
 <input id="lookup" type="search" placeholder="搜尋沿線店名" aria-label="搜尋沿線店名"><div id="matches"></div><button id="pick">在地圖上選地點</button>
 <div id="mode-buttons" class="ride-modes" role="group" aria-label="交通方式"></div><select id="transport" hidden><option value="walking">步行</option><option value="cycling">自行車</option><option value="scooter">機車（一般道路參考）</option><option value="driving">汽車</option></select>
 <button class="street-primary" id="go">開始導航</button></div>
-<p role="status" id="nav-status"></p>
-<div class="mobile-route-tools"><button id="edit-route" aria-controls="route-editor">更改目的地</button><button id="toggle-tools" aria-controls="route-tools" aria-expanded="false">更多</button></div><div id="route-tools"><div class="street-actions"><button id="gps">跟隨我的位置</button><button id="finish">結束並寫遊記</button></div>
-<div class="street-actions"><button id="simulate" aria-pressed="false">點地圖移動</button><button id="reset">重置旅程</button></div>
-</div></aside><section class="map-stage"><div id="street-map" aria-label="街道地圖"></div><section id="invitation" hidden class="invitation" aria-labelledby="invite-title"><img src="assets/map/markers/flag.svg" alt=""><div><h2 id="invite-title">咦，好像走偏了。</h2><p>也許風景就在這條街上。要去看看嗎？</p><button id="accept">看看附近</button><button id="decline">繼續導航</button></div></section></section>
+<strong id="next-step" hidden></strong><p role="status" id="nav-status"></p>
+<div class="mobile-route-tools"><button id="lost-now">我迷路了</button><button id="toggle-tools" aria-controls="route-tools" aria-expanded="false">更多</button></div><div id="route-tools"><div class="street-actions"><button id="edit-route" aria-controls="route-editor">更改目的地</button><button id="gps">跟隨我的位置</button><button id="finish">結束並寫遊記</button></div>
+<details id="simulation"><summary>模擬模式</summary><div class="street-actions"><button id="play-route">沿路模擬</button><button id="pause-route">暫停／繼續</button><button id="simulate" aria-pressed="false">點地圖移動</button><button id="reset">重置旅程</button></div></details>
+</div></aside><section class="map-stage"><div id="street-map" aria-label="街道地圖"></div><section id="invitation" hidden class="invitation" aria-labelledby="invite-title"><img src="assets/map/markers/flag.svg" alt=""><div><h2 id="invite-title">咦，好像走偏了。</h2><p>也許風景就在這條街上。要去看看嗎？</p><button id="accept">我迷路了 · 看看附近</button><button id="decline">繼續導航</button></div></section></section>
 </main>
-<script src="assets/leaflet.js"></script>
-<script src="assets/avatar.js"></script><script src="assets/illustrations.js"></script><script src="assets/local-shops.js"></script><script src="assets/demo-streets.js"></script><script src="assets/atelier/district.js"></script><script src="assets/atelier/walk-router.js"></script><script src="assets/atelier/ink-map.js"></script><script src="assets/street.js"></script><script src="assets/app.js"></script>
+<script src="assets/leaflet.js"></script><script src="assets/leaflet-rotate.js"></script><script src="assets/map-camera.js"></script>
+<script src="assets/avatar.js"></script><script src="assets/illustrations.js"></script><script src="assets/local-shops.js"></script><script src="assets/demo-streets.js"></script><script src="assets/atelier/district.js"></script><script src="assets/atelier/walk-router.js"></script><script src="assets/atelier/world-streets.js"></script><script src="assets/atelier/ink-map.js"></script><script src="assets/street.js"></script><script src="assets/app.js"></script>
 </body></html>

@@ -5,7 +5,7 @@
 
 .shop-pin{text-align:center}.ink-shop-sign{position:relative;display:inline-block;max-width:105px;padding:2px 6px;font:600 12px/1.35 "Microsoft JhengHei",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff3cb;color:#604932;border:1px solid #aa8d62;border-radius:3px;box-shadow:1px 2px 0 #98826255}.shop-pin:after{content:"";position:absolute;left:50%;bottom:0;width:4px;height:5px;background:#957758}.atlas .leaflet-overlay-pane{mix-blend-mode:normal}
 
-.category-hit{display:grid;place-items:center}.category-hit:after{display:none}.category-sticker{display:grid;place-items:center;width:27px;height:27px;background:#fff9e9;border:1px solid #a58e68;border-radius:9px;box-shadow:0 1px 3px #68573c40}.category-sticker svg{width:21px;height:21px}.category-hit:hover .category-sticker,.category-hit:focus-visible .category-sticker{outline:2px solid #69815d}
+.category-hit{display:grid;place-items:center}.category-hit:after{display:none}.category-sticker{display:grid;place-items:center;width:34px;height:34px;background:#fff9e9;border:1px solid #a58e68;border-radius:9px;box-shadow:0 1px 3px #68573c40}.category-sticker svg{width:26px;height:26px}.category-hit:hover .category-sticker,.category-hit:focus-visible .category-sticker{outline:2px solid #69815d}
 
 @media(max-width:680px){
  .atlas-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
@@ -19,3 +19,5 @@
  .atlas .viewport:has(.slip:not([hidden])) .journey-line{visibility:hidden}
  .atlas .close{min-width:44px}
 }
+
+.atlas .shop-front{width:52px;height:52px}.range-fog{position:absolute;inset:0;pointer-events:none;z-index:450;width:100%;height:100%;filter:blur(2px)}
